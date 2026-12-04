@@ -14,16 +14,15 @@ Téma: a szőlő minősége és a bor ízét befolyásoló tényezők.
 
 - Platform: Google Cloud Platform – Agent Studio
 - Modell neve: Gemini 4 Carbon
-- Temperature:
 
 Mindhárom promptot ugyanazzal a modellel és lehetőség szerint azonos beállításokkal futtattam le, külön beszélgetésekben.
 
 ## 3. Első teszt – Alap prompt
 
 ### 3.1. Használt prompt
-
+```text
 Magyarázd el, hogy milyen tényezők befolyásolják a szőlő minőségét és a belőle készített bor ízét!
-
+```
 ### 3.2. A modell válasza
 
 A szőlő minőségét és a bor végső karakterét a természeti adottságok (az úgynevezett *terroir*), a szőlőfajta, a szőlőművelés, valamint a borászati eljárások összetett kölcsönhatása határozza meg.
@@ -52,14 +51,14 @@ A szőlő minőségét és a bor végső karakterét a természeti adottságok (
 * **Finomseprőn tartás (*sur lie*):** Az elhalt élesztősejteken való érlelés és felkeverés (*battonage*) vajas, kenyérhéjas, krémesebb textúrát kölcsönöz a bornak.
 * **Palackos érlelés:** A palackban töltött évek során a friss gyümölcsös ízek fokozatosan úgynevezett tercier (harmadlagos) aromákká alakulnak át, mint az aszalt gyümölcsök, dohány, bőr, avar vagy gomba.
 
-### 3.3. Saját megfigyelések
-
-Borászként úgy látom, hogy a válasz alapos és sok hasznos információt tartalmaz. Különösen tetszett, hogy nemcsak az időjárást, a talajt és a szőlőfajtát említette, hanem a szőlőművelést és a borászati eljárásokat is. Ezek valóban fontosak a bor végső minősége szempontjából. A válasz szakmai szempontból részletes, viszont egy kezdő számára néhány kifejezés, például a tannin, a vinifikáció vagy a mikrooxidáció magyarázatra szorulhat. Összességében jó kiindulópontot ad a téma megértéséhez, de a terjedelme miatt nem minden része könnyen befogadható első olvasásra.
+> [!NOTE]
+> ### 3.3. Saját megfigyelések
+>Borászként úgy látom, hogy a válasz alapos és sok hasznos információt tartalmaz. Különösen tetszett, hogy nemcsak az időjárást, a talajt és a szőlőfajtát említette, hanem a szőlőművelést és a borászati eljárásokat is. Ezek valóban fontosak a bor végső minősége szempontjából. A válasz szakmai szempontból részletes, viszont egy kezdő számára néhány kifejezés, például a tannin, a vinifikáció vagy a mikrooxidáció magyarázatra szorulhat. Összességében jó kiindulópontot ad a téma megértéséhez, de a terjedelme miatt nem minden része könnyen befogadható első olvasásra.
 
 ## 4. Második teszt – Több háttérinformáció
 
 ### 4.1. Használt prompt
-
+```text
 Egy kezdő borásznak szeretném megértetni, hogy mitől lesz jó minőségű a szőlő, és ez hogyan hat a bor ízére.
 
 Magyarázd el három fontos szempont alapján:
@@ -68,6 +67,7 @@ Magyarázd el három fontos szempont alapján:
 - Hogyan befolyásolja a szőlőfajta a bor ízét?
 
 A magyarázat legyen egyszerű és könnyen érthető. Minden ponthoz írj egy rövid példát is.
+```
 
 ### 4.2. A modell válasza
 
@@ -98,15 +98,15 @@ Minden szőlőfajtának megvan a saját genetikai „személyisége”: más a h
 
 **Összefoglalva kezdőként:** A **szőlőfajta** adja meg az alapízeket, a **talaj** adja a bor tartását és egyediségét, az **időjárás** pedig eldönti, hogy az adott évben mennyire lesz érett, gyümölcsös vagy éppen savas a végeredmény.
 
-### 4.3. Saját megfigyelések
-
-A második válasz a kezdő borász számára sokkal könnyebben érthető volt. A megadott három szempontot külön-külön mutatta be, és mindegyikhez konkrét példát is adott. Különösen hasznosnak találtam az Etyekre, Villányra, Badacsonyra és Tokajra vonatkozó példákat, mert ezek segítenek elképzelni, hogyan jelennek meg a termőhelyi különbségek a borban. A válasz jól követte a promptban megadott kéréseket. Néhány megfogalmazás kissé leegyszerűsítő, például a talaj és az ásványos íz kapcsolatának bemutatása, de kezdőként így is könnyű követni a magyarázatot.
+> [!NOTE]
+> ### 4.3. Saját megfigyelések
+>A második válasz a kezdő borász számára sokkal könnyebben érthető volt. A megadott három szempontot külön-külön mutatta be, és mindegyikhez konkrét példát is adott. Különösen hasznosnak találtam az Etyekre, Villányra, Badacsonyra és Tokajra vonatkozó példákat, mert ezek segítenek elképzelni, hogyan jelennek meg a termőhelyi különbségek a borban. A válasz jól követte a promptban megadott kéréseket. Néhány megfogalmazás kissé leegyszerűsítő, például a talaj és az ásványos íz kapcsolatának bemutatása, de kezdőként így is könnyű követni a magyarázatot.
 
 
 ## 5. Harmadik teszt – Meghatározott válaszformátum
 
 ### 5.1. Használt prompt
-
+```text
 Mutasd be három tényező alapján, hogy mitől függ a szőlő minősége és a bor íze.
 
 Az eredményt egy táblázatban szeretném látni, az alábbi oszlopokkal:
@@ -119,6 +119,7 @@ A három tényező legyen:
 3. Szőlőfajta
 
 A táblázat alatt röviden foglald össze, hogy ezek közül melyiknek lehet a legnagyobb hatása a bor végső ízére.
+```
 
 ### 5.2. A modell válasza
 
@@ -133,9 +134,10 @@ A táblázat alatt röviden foglald össze, hogy ezek közül melyiknek lehet a 
 ### Melyiknek van a legnagyobb hatása a bor végső ízére?
 
 A bor alapvető karakterét és elsődleges ízvilágát leginkább a **szőlőfajta** határozza meg, hiszen ez adja meg az aromák, a savak és a csersavak genetikai keretrendszerét (egy Pinot Noir soha nem lesz olyan nehéz és tanninos, mint egy Shiraz, bármilyen talajon is terem). Ugyanakkor az adott fajtán belüli minőségi különbségekért és az egyediségért egy-egy konkrét évben az **időjárás** felel a leginkább: egy szélsőségesen csapadékos, fagyos vagy aszályos évjárat még a legjobb szőlőfajtát és a legkiválóbb talajt is képes felülírni, drasztikusan megváltoztatva a bor végső ízét és minőségét.
-### 5.3. Saját megfigyelések
 
-A harmadik válasz pontosan követte a kért formátumot. A táblázatban mindhárom megadott tényező szerepelt, és külön oszlopban mutatta be, hogyan hatnak a szőlőre, illetve a kész borra. A táblázat jól áttekinthetővé teszi az információkat, ezért könnyebb összehasonlítani a három tényezőt. A végén a modell külön összefoglalta, hogy a szőlőfajta adja a bor alapvető karakterét, de az időjárás is jelentősen befolyásolja az adott évjárat eredményét. Borászati szempontból ezt árnyalnám: egyik tényező hatása sem választható el teljesen a másiktól, és a borászati technológia is alakítja a végeredményt. A kért táblázatos formátumot azonban jól teljesítette.
+> [!NOTE]
+> ### 5.3. Saját megfigyelések
+>A harmadik válasz pontosan követte a kért formátumot. A táblázatban mindhárom megadott tényező szerepelt, és külön oszlopban mutatta be, hogyan hatnak a szőlőre, illetve a kész borra. A táblázat jól áttekinthetővé teszi az információkat, ezért könnyebb összehasonlítani a három tényezőt. A végén a modell külön összefoglalta, hogy a szőlőfajta adja a bor alapvető karakterét, de az időjárás is jelentősen befolyásolja az adott évjárat eredményét. Borászati szempontból ezt árnyalnám: egyik tényező hatása sem választható el teljesen a másiktól, és a borászati technológia is alakítja a végeredményt. A kért táblázatos formátumot azonban jól teljesítette.
 
 ## 6. A három eredmény összehasonlítása
 
@@ -145,9 +147,9 @@ A harmadik válasz pontosan követte a kért formátumot. A táblázatban mindh�
 | Részletesség | Nagyon részletes, a szőlőművelést és a borkészítést is bemutatja. | Közepesen részletes, minden ponthoz példát ad. | Tömör, a táblázatban a legfontosabb információkat foglalja össze. |
 | Áttekinthetőség | Sok információt tartalmaz, de hosszú és kezdőként nehezebben olvasható. | Jól tagolt, egyszerű és könnyen követhető. | A táblázatos forma miatt gyorsan áttekinthető és összehasonlítható. |
 
-### Saját értékelés
-
-Számomra a második prompt adta a leghasznosabb választ, mert kezdő borászként könnyen érthető magyarázatot kaptam, konkrét példákkal kiegészítve. Az első prompt válasza szakmailag a legrészletesebb volt. A harmadik prompt pedig akkor bizonyult a legjobbnak, amikor röviden, rendszerezve szerettem volna összehasonlítani a tényezőket.
+> [!NOTE]
+>### Saját értékelés
+>Számomra a második prompt adta a leghasznosabb választ, mert kezdő borászként könnyen érthető magyarázatot kaptam, konkrét példákkal kiegészítve. Az első prompt válasza szakmailag a legrészletesebb volt. A harmadik prompt pedig akkor bizonyult a legjobbnak, amikor röviden, rendszerezve szerettem volna összehasonlítani a tényezőket.
 
 A három teszt alapján azt tapasztaltam, hogy a prompt pontosítása jelentősen befolyásolja a válasz jellegét. Ha megadom a célközönséget és a kívánt részletességet, érthetőbb magyarázatot kapok. Ha pedig a válasz formátumát is meghatározom, a modell sokkal könnyebben használható, rendezett eredményt ad.
 
