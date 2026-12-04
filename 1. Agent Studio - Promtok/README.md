@@ -150,8 +150,7 @@ A bor alapvető karakterét és elsődleges ízvilágát leginkább a **szőlőf
 > [!NOTE]
 >### Saját értékelés
 >Számomra a második prompt adta a leghasznosabb választ, mert kezdő borászként könnyen érthető magyarázatot kaptam, konkrét példákkal kiegészítve. Az első prompt válasza szakmailag a legrészletesebb volt. A harmadik prompt pedig akkor bizonyult a legjobbnak, amikor röviden, rendszerezve szerettem volna összehasonlítani a tényezőket.
-
-A három teszt alapján azt tapasztaltam, hogy a prompt pontosítása jelentősen befolyásolja a válasz jellegét. Ha megadom a célközönséget és a kívánt részletességet, érthetőbb magyarázatot kapok. Ha pedig a válasz formátumát is meghatározom, a modell sokkal könnyebben használható, rendezett eredményt ad.
+>A három teszt alapján azt tapasztaltam, hogy a prompt pontosítása jelentősen befolyásolja a válasz jellegét. Ha megadom a célközönséget és a kívánt részletességet, érthetőbb magyarázatot kapok. Ha pedig a válasz formátumát is meghatározom, a modell sokkal könnyebben használható, rendezett eredményt ad.
 
 ## 7. Költségellenőrzés
 
