@@ -1,5 +1,7 @@
 # Google Cloud és a mesterséges intelligencia
 
+
+
 A **Google Cloud Platform (GCP)** a Google felhőalapú szolgáltatási platformja, amely lehetővé teszi, hogy saját szerverek és komolyabb hardveres infrastruktúra kiépítése nélkül használjunk **számítási kapacitást, tárhelyet, adatbázisokat, fejlesztői eszközöket és mesterséges intelligencián alapuló szolgáltatásokat**.
 
 A Google infrastruktúrája világszerte elérhető: a jelenlegi hivatalos adatok szerint **43 régióban és 130 zónában** működik, több mint **200 országot és területet** kiszolgálva.
