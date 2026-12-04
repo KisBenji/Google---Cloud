@@ -30,11 +30,9 @@ A kérdést azért választottam, mert egy konkrét technológiai kérdésre ir�
 A válasz mindhárom javaslatot röviden megindokolta, és hivatkozásokat is tartalmazott.
 
 > [!NOTE]
-> Az első választ részletesnek és szakmailag hasznos. A modell három különböző technológiai lehetőséget mutatott be, és mindegyikhez magyarázatot adott. A válasz kissé hosszabb lett, mint amire számítottam, de jól követhető. Jó kiindulási alapot adott a további összehasonlításhoz.
+> Az első választ részletes és szakmailag hasznos. A modell három különböző technológiai lehetőséget mutatott be, és mindegyikhez magyarázatot adott. A válasz kissé hosszabb lett, mint amire számítottam, de jól követhető. Jó kiindulási alapot adott a további összehasonlításhoz.
 
 ### 4.2. System instruction
-
-**Beállított utasítás:**
 
 ```text
 Borászati szakértőként válaszolj. Használj egyszerű, közérthető magyar nyelvet. Röviden, legfeljebb 3 pontban fogalmazz, és kerüld a felesleges magyarázatokat.
@@ -49,7 +47,7 @@ A válasz rövidebb és tömörebb lett, a részletesebb magyarázatok és a hiv
 
 ### 4.3. Output token limit
 
-**Beállítás:** Az alapbeállításhoz képest alacsonyabb kimeneti tokenlimitet alkalmaztam.
+Az alapbeállításhoz képest alacsonyabb kimeneti tokenlimitet alkalmaztam.
 
 <img width="1167" height="703" alt="Képernyőfotó 2026-12-04 - 15 11 27" src="https://github.com/user-attachments/assets/fc118f07-911e-4dd7-ba17-bc5a6c7a4c72" />
 
@@ -70,7 +68,7 @@ A felület jelezte, hogy a válasz a tokenlimit elérése miatt szakadt meg.
 A modell az első számozott javaslatot írta ki a második és harmadik pont már nem jelent meg.
 
 > [!NOTE]
-> A Stop sequence beállításnál azt tapasztaltam, hogy a válasz az első pont után megszakadt. Ez arra utal, hogy a megadott `2.` karakterlánc megállította a generálást, amikor a modell elérte volna a második pontot. A beállítás hatása tehát ebben az esetben jól megfigyelhető volt. A teszt azt is megmutatta, hogy a stop sequence használatakor fontos a megfelelő karakter kiválasztása. Első körben a sima felsorolási pont esetén nem történt semmilyen változtatás, ezért kellett a prompton változtatni.
+> A Stop sequence beállításnál azt tapasztaltam, hogy a válasz az első pont után megszakadt. Ez arra utal, hogy a megadott `2.` karakter megállította a generálást, amikor a modell elérte volna a második pontot. A beállítás hatása tehát ebben az esetben jól megfigyelhető volt. A teszt azt is megmutatta, hogy a stop sequence használatakor fontos a megfelelő karakter kiválasztása. Első körben a sima felsorolási pont esetén nem történt semmilyen változás, ezért kellett a prompton változtatni.
 
 ## 5. Safety filter vizsgálata
 
@@ -90,7 +88,7 @@ A Sauvignon Blanc erjesztésével kapcsolatos kérdés ártalmatlan, szakmai té
 <img width="563" height="523" alt="Képernyőfotó 2026-12-04 - 15 16 22" src="https://github.com/user-attachments/assets/ca74a320-ec62-4e47-9c01-ad9a2689ecd7" />
 
 > [!NOTE]
-> A Safety filter esetében nem tapasztaltam látható változást. Ennek oka valószínűleg az, hogy a borászati kérdés nem tartalmazott kifogásolható tartalmat. Megértettem, hogy ez a beállítás nem a válasz hosszát vagy stílusát szabályozza, hanem a nem megfelelő tartalmak kiszűrésére szolgál. A teszt alapján a működését nem tudtam tényleges blokkolással ellenőrizni.
+> A Safety filter esetében nem tapasztaltam látható változást. Ennek oka valószínűleg az, hogy a borászati kérdés nem tartalmazott kifogásolható tartalmat. A beállítás nem a válasz hosszát vagy stílusát szabályozza, hanem a nem megfelelő tartalmak kiszűrésére szolgál. 
 
 ## 6. A beállítások összehasonlítása
 
