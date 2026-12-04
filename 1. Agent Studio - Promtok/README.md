@@ -1,20 +1,18 @@
 # 1. feladat – Promptok gyakorlása Agent Studio-ban
 
-## 1. A feladat célja
+## 1. Cél
 
-A feladat célja egy Gemini-modell kipróbálása a Google Cloud Platform Agent Studio környezetében.
+Gemini modellek kipróbálása a Google Cloud Platform Agent Studio környezetében.
 
 A tesztelés során három különböző promptot készítettem ugyanarra a témára. Azt szeretném megvizsgálni, hogy a kérdés megfogalmazása és a hozzáadott információk hogyan befolyásolják a modell válaszát.
 
-A választott téma a szőlő minősége és a bor ízét befolyásoló tényezők.
+Téma: a szőlő minősége és a bor ízét befolyásoló tényezők.
 
 ## 2. Használt modell és beállítások
 
 - Platform: Google Cloud Platform – Agent Studio
-- Modell neve: [Ide kerül a kiválasztott Gemini-modell]
-- Modell verziója: [Ide kerül a verzió, ha látható]
-- Temperature: [Beállított érték]
-- Egyéb beállítások: [Ha volt ilyen]
+- Modell neve: Gemini 4 Carbon
+- Temperature:
 
 Mindhárom promptot ugyanazzal a modellel és lehetőség szerint azonos beállításokkal futtattam le, külön beszélgetésekben.
 
@@ -36,7 +34,7 @@ Magyarázd el, hogy milyen tényezők befolyásolják a szőlő minőségét és
 
 ### 4.1. Használt prompt
 
-Egy kezdő borásznak szeretném megérteni, hogy mitől lesz jó minőségű a szőlő, és ez hogyan hat a bor ízére.
+Egy kezdő borásznak szeretném megértetni, hogy mitől lesz jó minőségű a szőlő, és ez hogyan hat a bor ízére.
 
 Magyarázd el három fontos szempont alapján:
 - Milyen hatása van az időjárásnak?
@@ -47,7 +45,32 @@ A magyarázat legyen egyszerű és könnyen érthető. Minden ponthoz írj egy r
 
 ### 4.2. A modell válasza
 
-[Ide kerül a Gemini teljes válasza.]
+A borkészítés egyik legfontosabb alapszabálya, hogy **jó bort csak jó minőségű szőlőből lehet készíteni**. A szőlő minőségét a termőhely adottságai és maga a növény határozzák meg. Íme a három legfontosabb tényező közérthetően elmagyarázva:
+
+---
+
+### 1. Milyen hatása van az időjárásnak?
+A szőlőnek napfényre, melegre és megfelelő mennyiségű vízre van szüksége az éréshez. A napfény és a meleg segít abban, hogy a szőlőszemekben cukor termelődjön (ebből lesz később az alkohol), miközben a savak (amik a bor frissességét adják) fokozatosan csökkennek. A jó minőséghez az egyensúly a legfontosabb: ha túl sok az eső, a szőlő „felvizeződik” és ízetlen lesz; ha túl nagy a forróság, a szőlő „megfő”, túl édes lesz, a bor pedig nehézkes és lomha válik.
+
+* **Példa:** Egy hűvösebb, kevésbé napos évben (vagy hűvösebb borvidéken, mint például Etyek) a szőlőben több sav marad, így a bor üde, ropogós, zöldalmás-citrusos ízű lesz. Ezzel szemben egy forró, napsütéses villányi nyár után a szőlő nagyon érett lesz, a bor pedig testesebb, magasabb alkoholtartalmú, lekvárosabb gyümölcsízekkel.
+
+---
+
+### 2. Miért fontos a talaj minősége?
+Érdekes módon a szőlő nem a túlságosan „kövér”, tápanyagdús kerti földet szereti. Akkor adja a legjobb minőséget, ha egy kicsit „küzdenie” kell az életért: a gyökereinek mélyre kell hatolniuk a vízért és az ásványi anyagokért. A jó talaj elvezeti a felesleges esővizet (hogy ne rohadjon el a gyökér), megtartja a nap melegét, és ásványi anyagokkal látja el a tőkét. Ez koncentráltabb, gazdagabb ízű szőlőszemeket eredményez.
+
+* **Példa:** A Badacsony vagy Tokaj vulkanikus, köves (bazaltos, riolittufás) talaja nappal magába szívja a nap melegét, éjszaka pedig visszasugározza a szőlőre, segítve az érést. Emellett az ilyen köves talajról származó boroknak gyakran van egy jellegzetes, „sós”, ásványos, tüzes utóízük, amit egy homokos talajú borban nem érzel.
+
+---
+
+### 3. Hogyan befolyásolja a szőlőfajta a bor ízét?
+Minden szőlőfajtának megvan a saját genetikai „személyisége”: más a héjának a vastagsága, a cukorgyűjtő képessége, a savtartalma és az illatanyagai (aromái). A vékonyabb héjú szőlőkből általában világosabb, könnyedebb borok születnek, míg a vastag héjú kékszőlők sok színanyagot és csersavat (tannint – ez adja azt a szájösszehúzó érzést) tartalmaznak, így testesebb, fanyarabb vörösbort adnak.
+
+* **Példa:** Az **Irsai Olivér** fajta természeténél fogva tele van illatos aromákkal, ezért a belőle készült bor szinte parfümös, bodzás, muskotályos ízű és könnyed. Ezzel szemben a **Cabernet Sauvignon** apró, vastag héjú bogyókkal rendelkezik, így a bora mélyvörös színű, erős csersavú, az ízében pedig a fekete ribizli és a fűszeresség dominál.
+
+---
+
+**Összefoglalva kezdőként:** A **szőlőfajta** adja meg az alapízeket, a **talaj** adja a bor tartását és egyediségét, az **időjárás** pedig eldönti, hogy az adott évben mennyire lesz érett, gyümölcsös vagy éppen savas a végeredmény.
 
 ### 4.3. Saját megfigyelések
 
