@@ -1,6 +1,6 @@
 # 2. Modellek összehasonlítása Agent Studio-ban
 
-## 1. Célok
+## 1. Cél
 
 A feladat célja két különböző Gemini modell összehasonlítása ugyanazon borászati probléma alapján.
 
@@ -245,6 +245,12 @@ A Gemini 4 Neon válaszát összességében alaposabbnak és részletesebbnek ta
 
 ## 9. Költségellenőrzés
 
-A modell tesztelése után ellenőriztem a Google Cloud Console Billing menüpontjában a költségeket.
+A modellek összehasonlítása után ellenőriztem a Google Cloud Console Billing menüpontjában a költségeket.
 
 `Billing → Reports → Live costs by SKU.`
+
+<img width="1141" height="706" alt="Képernyőfotó 2026-12-04 - 14 47 56" src="https://github.com/user-attachments/assets/d592f947-f51e-4619-8fc9-0284b77beca7" />
+
+<img width="1122" height="222" alt="Képernyőfotó 2026-12-04 - 14 48 26" src="https://github.com/user-attachments/assets/8e99daea-54d5-4568-8932-3180e01ef7dc" />
+
+
