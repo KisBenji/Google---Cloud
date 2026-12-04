@@ -24,7 +24,31 @@ Magyarázd el, hogy milyen tényezők befolyásolják a szőlő minőségét és
 
 ### 3.2. A modell válasza
 
-[Ide kerül a Gemini teljes válasza.]
+A szőlő minőségét és a bor végső karakterét a természeti adottságok (az úgynevezett *terroir*), a szőlőfajta, a szőlőművelés, valamint a borászati eljárások összetett kölcsönhatása határozza meg.
+
+### 1. A szőlőfajta (Genetika)
+* **Alapvető karakter:** Minden fajtának (pl. Furmint, Kékfrankos, Chardonnay) megvan a maga genetikailag kódolt aromavilága, héjvastagsága, sav- és cukorgyűjtő képessége.
+* **Tannin és szín:** A kékszőlők héjának vastagsága alapvetően befolyásolja, mennyi színanyag és csersav (tannin) kerülhet a borba, ami a fanyarságért és a testességért felelős.
+
+### 2. Terroir (Termőhelyi adottságok)
+* **Éghajlat és időjárás (évjárat):** A napfény és a meleg segíti az érést és a cukorképződést (ebből lesz az alkohol, valamint a gyümölcsösebb, lekvárosabb ízek), míg a hűvösebb klíma vagy az éjszakai lehűlés megőrzi az élénk, frissítő savakat.
+* **Talaj:** A talaj vízmegtartó és hővisszaverő képessége, valamint szerkezete (pl. vulkanikus kőzet, mészkő, lösz, agyag) befolyásolja a tőke tápanyag- és vízellátását, ami a bor szerkezetében és ásványos érzetében köszön vissza.
+* **Domborzat és fekvés:** A lejtők szöge, tájolása (pl. déli fekvésű dűlők) és a tengerszint feletti magasság meghatározza a besugárzott napfény mennyiségét és a légmozgást, amely véd a gombás betegségektől.
+
+### 3. Szőlőművelés (Vitikultúra)
+* **Tőketerhelés (hozamkorlátozás):** Ha egy tőkén kevesebb fürtöt hagynak meg (zöldszüret), a növény minden energiáját és tápanyagát ezekbe koncentrálja, így gazdagabb, sűrűbb szőlőlé születik.
+* **Lombkorona-kezelés és tőkeéletkor:** A levelek ritkításával szabályozható a fürtöket érő napfény, az idősebb tőkék pedig mélyebbre hatoló gyökérzetük miatt kiegyensúlyozottabb, koncentráltabb termést adnak.
+* **A szüret időpontja:** A korai szüret magasabb savtartalmat és zöldebb, citrusosabb jegyeket eredményez, míg a késői szüret (vagy az aszúsodás/töppedés) magas cukortartalmat, érett vagy mézes aromákat ad.
+
+### 4. Borászati technológia (Vinifikáció)
+* **Héjon áztatás és préselés:** Fehérboroknál általában gyorsan préselnek a frissesség érdekében, míg vörösboroknál (és narancsboroknál) a mustot a héjon erjesztik, hogy kioldják a színt, a tanninokat és az intenzív aromákat.
+* **Erjesztés (élesztők és hőmérséklet):** A vadélesztős (spontán) erjesztés összetettebb, egyedibb ízeket adhat, míg a fajélesztők kiszámíthatóbb aromákat hoznak; az alacsonyabb erjesztési hőmérséklet pedig jobban megőrzi az illékony, gyümölcsös-virágos illatokat.
+* **Almasavbontás:** Ez a másodlagos mikrobiológiai folyamat a karcosabb, zöldalmás almasavat lágyabb, krémesebb tejsavvá alakítja (gyakori a vörösboroknál és a testesebb fehérboroknál).
+
+### 5. Érlelés és tárolás
+* **Tartály vagy fahordó:** A rozsdamentes acéltartály megőrzi a szőlő elsődleges, friss gyümölcsösségét, míg a tölgyfahordós érlelés (különösen az új, pörkölt hordók) vaníliás, fűszeres, füstös, kókuszos jegyekkel gazdagítja a bort, és a mikrooxidáció révén lágyítja a tanninokat.
+* **Finomseprőn tartás (*sur lie*):** Az elhalt élesztősejteken való érlelés és felkeverés (*battonage*) vajas, kenyérhéjas, krémesebb textúrát kölcsönöz a bornak.
+* **Palackos érlelés:** A palackban töltött évek során a friss gyümölcsös ízek fokozatosan úgynevezett tercier (harmadlagos) aromákká alakulnak át, mint az aszalt gyümölcsök, dohány, bőr, avar vagy gomba.
 
 ### 3.3. Saját megfigyelések
 
