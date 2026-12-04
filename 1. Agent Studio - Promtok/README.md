@@ -2,7 +2,9 @@
 
 ## 1. Cél
 
-Gemini modellek kipróbálása a Google Cloud Platform Agent Studio környezetében.
+A feladat során három különböző prompttal teszteltem ugyanazt a Gemini-modellt a Google Cloud Platform Agent Studio környezetében
+
+A tesztelés alapján megfigyeltem, hogy a prompt megfogalmazása és a megadott háttérinformációk hatással vannak a válasz részletességére és formájára.
 
 A tesztelés során három különböző promptot készítettem ugyanarra a témára. Azt szeretném megvizsgálni, hogy a kérdés megfogalmazása és a hozzáadott információk hogyan befolyásolják a modell válaszát.
 
@@ -145,34 +147,15 @@ A harmadik válasz pontosan követte a kért formátumot. A táblázatban mindh�
 
 ### Saját értékelés
 
-[Ide kerül, hogy melyik prompt eredménye volt a leghasznosabb, és miért.]
+Számomra a második prompt adta a leghasznosabb választ, mert kezdő borászként könnyen érthető magyarázatot kaptam, konkrét példákkal kiegészítve. Az első prompt válasza szakmailag a legrészletesebb volt. A harmadik prompt pedig akkor bizonyult a legjobbnak, amikor röviden, rendszerezve szerettem volna összehasonlítani a tényezőket.
+
+A három teszt alapján azt tapasztaltam, hogy a prompt pontosítása jelentősen befolyásolja a válasz jellegét. Ha megadom a célközönséget és a kívánt részletességet, érthetőbb magyarázatot kapok. Ha pedig a válasz formátumát is meghatározom, a modell sokkal könnyebben használható, rendezett eredményt ad.
 
 ## 7. Költségellenőrzés
 
 A modell tesztelése után ellenőriztem a Google Cloud Console Billing menüpontjában a költségeket.
 
-Ellenőrzés helye: Billing → Reports → Live costs by SKU.
+Billing → Reports → Live costs by SKU.
 
-Megfigyelések: [Ide kerülnek a ténylegesen látott költségek.]
+<img width="1138" height="710" alt="Képernyőfotó 2026-12-04 - 13 50 22" src="https://github.com/user-attachments/assets/c412eb6e-e538-4951-ab2e-1f375f20c4e1" />
 
-## 8. Képernyőképek
-
-### 8.1. Első prompt
-
-![Első prompt](./images/1-alap-prompt.png)
-
-### 8.2. Második prompt
-
-![Második prompt](./images/2-kiegeszitett-prompt.png)
-
-### 8.3. Harmadik prompt
-
-![Harmadik prompt](./images/3-tablazatos-prompt.png)
-
-## 9. Összegzés
-
-A feladat során három különböző prompttal teszteltem ugyanazt a Gemini-modellt.
-
-A tesztelés alapján megfigyeltem, hogy a prompt megfogalmazása és a megadott háttérinformációk hatással vannak a válasz részletességére és formájára.
-
-A számomra leghasznosabb prompt a [választott prompt száma] volt, mert [saját indoklás].
