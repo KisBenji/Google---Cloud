@@ -1,4 +1,4 @@
-# 3. Modellbeállítások tesztelése Agent Studio-ban
+# 3. Modellbeállítások tesztelése
 
 ## 1. Cél
 
