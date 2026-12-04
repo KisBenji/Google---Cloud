@@ -243,14 +243,8 @@ A Gemini 4 Neon válaszát összességében alaposabbnak és részletesebbnek ta
 
 Összességében a Gemini 4 Neon válaszát találtam meggyőzőbbnek a részletessége és a kivizsgálásra helyezett hangsúly miatt. Ugyanakkor egyik modell javaslatait sem alkalmaznám ellenőrzés nélkül. Egy tényleges borászati probléma esetén a laboratóriumi eredmények és a borászati szakember véleménye elengedhetetlen lehet.
 
-## Billing
+## 9. Költségellenőrzés
 
-Az összehasonlításról és a modellek válaszairól készült képernyőképek:
+A modell tesztelése után ellenőriztem a Google Cloud Console Billing menüpontjában a költségeket.
 
-IDE ILLESZD BE A KÉPEKET.
-
-Példa a képek megjelenítésére:
-
-```markdown
-![Modellek összehasonlítása](./images/compare-eredmeny.png)
-```
+`Billing → Reports → Live costs by SKU.`
