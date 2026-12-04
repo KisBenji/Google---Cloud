@@ -28,6 +28,9 @@ Különösen emeld ki az alábbiakat:
 A választ magyarul, szakmailag megalapozott, érthető formában kérem. A javaslatokat indokold, és ha szükséges jelezd, hogy a megoldáshoz további vizsgálatokra van-e szükség.
 ```
 
+<img width="1179" height="714" alt="Képernyőfotó 2026-12-04 - 14 34 14" src="https://github.com/user-attachments/assets/394d1d49-02a1-45a4-b90b-3539bedfbcf4" />
+
+
 ## 4. Gemini 4 Neon
 
 Az **egéríz** (nemzetközi szakirodalomban *mousiness*, franciául *goût de souris*) az egyik legalattomosabb és legnehezebben kezelhető mikrobiológiai eredetű borbetegség. Bár fogyasztása élelmiszer-biztonsági kockázatot jellemzően nem jelent, a bor élvezeti értékét drasztikusan lerontja. 
