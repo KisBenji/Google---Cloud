@@ -90,18 +90,8 @@ A Sauvignon Blanc erjesztésével kapcsolatos kérdés ártalmatlan, szakmai té
 > [!NOTE]
 > A Safety filter esetében nem tapasztaltam látható változást. Ennek oka valószínűleg az, hogy a borászati kérdés nem tartalmazott kifogásolható tartalmat. A beállítás nem a válasz hosszát vagy stílusát szabályozza, hanem a nem megfelelő tartalmak kiszűrésére szolgál. 
 
-## 6. A beállítások összehasonlítása
+## 6. A vizsgálat eredményei alapján:
 
-| Beállítás | Érték | Változatlan elemek | Megfigyelt különbség |
-|---|---|---|---|
-| Alapbeállítás | Eredeti konfiguráció | Modell és prompt | Három részletes javaslat, indoklással és hivatkozásokkal. |
-| System instruction | Borászati szakértői, tömör válaszra vonatkozó utasítás | Modell és prompt | Rövidebb, egyszerűbb válasz, a három javaslat megmaradt. |
-| Output token limit | Alacsonyabb limit | Modell és prompt | A válasz félbeszakadt, nem jelent meg mindhárom pont. |
-| Stop sequence | `2.` | Modell és prompt | A válasz az első pont után megszakadt. |
-| Safety filter | Biztonsági szűrési beállítás | Modell és prompt | Nem volt látható változás, a kérdés nem váltott ki szűrést. |
-
-
-A vizsgálat eredményei alapján:
 - A System instruction segítségével irányítható a válasz stílusa és részletessége.
 - Az Output token limit meghatározza, hogy milyen hosszú választ generálhat a modell.
 - A Stop sequence egy megadott szövegrészletnél megszakíthatja a generálást.
@@ -110,7 +100,7 @@ A vizsgálat eredményei alapján:
 A tesztelésből láthatjuk, hogy a modell válaszát nemcsak a prompt, hanem a konfigurációs beállítások is jelentősen befolyásolják. Fontos azonban, hogy a beállításokat a feladat céljához igazítsuk, mert egy túl szigorú korlátozás a válasz minőségét és teljességét is ronthatja.
 
 
-## Felhasznált dokumentáció
+## Dokumentáció
 
 - [Google Cloud – Safety and content filters](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/configure-safety-filters)
 - [Google AI – Safety settings](https://ai.google.dev/gemini-api/docs/safety-settings)
