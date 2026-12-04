@@ -31,7 +31,7 @@ A választ magyarul, szakmailag megalapozott, érthető formában kérem. A java
 <img width="1179" height="714" alt="Képernyőfotó 2026-12-04 - 14 34 14" src="https://github.com/user-attachments/assets/394d1d49-02a1-45a4-b90b-3539bedfbcf4" />
 
 
-## 4. Gemini 4 Neon
+## 4. Gemini 4 Neon válasza:
 
 Az **egéríz** (nemzetközi szakirodalomban *mousiness*, franciául *goût de souris*) az egyik legalattomosabb és legnehezebben kezelhető mikrobiológiai eredetű borbetegség. Bár fogyasztása élelmiszer-biztonsági kockázatot jellemzően nem jelent, a bor élvezeti értékét drasztikusan lerontja. 
 
@@ -120,7 +120,7 @@ Mivel a hiba utólagos javítása bizonytalan, a borászatban a megelőzés a le
 
 Ha megosztja a bor főbb adatait (fehér vagy vörösbor, pH, szabad $\text{SO}_2$, volt-e almasavbontás, tartályos vagy hordós tételről van-e szó), még pontosabban testre tudom szabni a javasolt teendőket.
 
-## 5. Gemini 3.8 Flash
+## 5. Gemini 3.8 Flash válasza:
 
 Az **egéríz** (*franciául: goût de souris, angolul: mousy off-flavor*) a borászat egyik legkellemetlenebb és legnehezebben kezelhető borhibája (illetve borbetegsége). Különösen az utóbbi években, az alacsony kénezésű technológiák és a spontán erjesztés térnyerésével vált ismét gyakorivá.
 
@@ -214,12 +214,12 @@ A vegyületek képződéséhez a mikroorganizmusoknak aminosav-prekurzorokra van
 > [!NOTE]
 > Az első modell válaszával kapcsolatos saját megfigyeléseim:
 >
-> IDE ÍRD LE A SAJÁT VÉLEMÉNYEDET.
+> A Gemini 4 Neon válasza nagyon részletes volt, és alaposan bemutatta az egéríz kialakulásának mikrobiológiai hátterét. Különösen hasznosnak találtam, hogy megnevezte a felelős vegyületeket és a lehetséges mikroorganizmusokat, valamint kitért az aminosavak és az erjedési folyamatok szerepére is. A kivizsgálásnál konkrét laboratóriumi vizsgálatokat javasolt, ami szerintem fontos egy ilyen borászati problémánál. A kezelési lehetőségeket is részletesen ismertette, de néhány javaslatnál, például a kénezésnél és a savkorrekciónál, mindenképpen szükségesnek tartom a bor tényleges paramétereinek ismeretét. A válasz hosszú volt, de szakmai szempontból sok hasznos információt tartalmazott.
 
 > [!NOTE]
 > A második modell válaszával kapcsolatos saját megfigyeléseim:
 >
-> IDE ÍRD LE A SAJÁT VÉLEMÉNYEDET.
+> A Gemini 3.8 Flash válasza szintén részletes és jól felépített volt. Tetszett, hogy könnyen követhetően mutatta be a hiba kialakulását, felismerését és kezelését. Különösen érdekesnek találtam a kézfejteszt és a több kóstoló bevonásának említését. A modell konkrétabb kezelési javaslatokat is adott, például az aktív szenes derítést, de ezeknél fontosnak tartom a próba kezelést és a szakmai ellenőrzést. A válaszban szereplő egyes konkrét adagolási és kezelési javaslatokat nem alkalmaznám automatikusan, mert azok a bor összetételétől és állapotától is függenek.
 
 ## 7. A két modell összehasonlítása
 
