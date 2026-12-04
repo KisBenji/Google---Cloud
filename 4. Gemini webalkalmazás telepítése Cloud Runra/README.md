@@ -1,122 +1,84 @@
-# Gemini webalkalmazás létrehozása és telepítése Cloud Runra
+# Borászati szaktanácsadó webalkalmazás telepítése Cloud Runra
 
 ## 1. A feladat célja
 
-A feladat célja egy Gemini-modellre épülő, változó bemenetet használó prompt létrehozása a Google Cloud Vertex AI Studio / Agent Studio felületén, majd az abból generált webalkalmazás telepítése a Google Cloud Run szolgáltatásra.
+A feladat célja egy mesterséges intelligencián alapuló borászati szaktanácsadó webalkalmazás létrehozása és telepítése a Google Cloud Platform segítségével.
 
-Az alkalmazás témája a bőrápolási tanácsadás. A felhasználó a saját bőrtípusának vagy bőrproblémájának megadásával kérhet általános tanácsokat a Gemini-modelltől.
+Az alkalmazás célja, hogy a felhasználók borászati kérdéseket tehessenek fel, és ezekre érthető, szakmai jellegű válaszokat kapjanak.
 
-A webalkalmazást hitelesítéshez kötött hozzáféréssel, az Identity-Aware Proxy (IAP) segítségével szerettem volna elérhetővé tenni.
+A feladat során a Vertex AI Studio / Agent Studio segítségével elkészítettem az alkalmazást, majd a Google Cloud Run szolgáltatásra telepítettem.
 
 ## 2. A prompt létrehozása
 
-A Vertex AI Studio / Agent Studio felületén létrehoztam egy bőrápolási tanácsadó promptot.
+Első lépésként létrehoztam a borászati szaktanácsadó működését meghatározó promptot.
 
-A prompt egy bemeneti változót használ, amely lehetővé teszi, hogy a felhasználó különböző bőrtípusokkal vagy bőrproblémákkal kapcsolatban kérjen tanácsot.
+A prompt célja, hogy az alkalmazás borászati témájú kérdésekre válaszoljon, például a szőlőtermesztéssel, borkészítéssel, borhibákkal és a borok kezelésével kapcsolatban.
 
-A promptot elmentettem a Google Cloud projektben.
+A válaszoknak magyar nyelven, érthetően és szakmailag megalapozottan kell megjelenniük.
 
-**A prompt főbb beállításai:**
-- Téma: bőrápolási tanácsadás
-- Modell: Gemini – a pontos modellváltozat a Studio felületén ellenőrizhető
-- Bemenet: változóként megadott bőrtípus vagy bőrprobléma
-- Nyelv: magyar
+![A prompt létrehozása](./images/01-prompt-letrehozasa.png)
 
-> [!NOTE]
-> A prompt létrehozása és mentése sikeres volt. A prompt tesztelése során a modell megfelelő választ adott.
+## 3. A webalkalmazás telepítése Cloud Runra
 
-## 3. Webalkalmazás telepítése Cloud Runra
+A prompt és az alkalmazás beállítása után elindítottam a telepítést a Google Cloud Run szolgáltatásra.
 
-A mentett promptból a Vertex AI Studio / Agent Studio **Deploy as web app** funkciójával webalkalmazást hoztam létre.
+A telepítés során az alábbi beállításokat használtam:
 
-A telepítés során hitelesítéshez kötött hozzáférést választottam az Identity-Aware Proxy (IAP) használatával.
+- **Szolgáltatás neve:** `genai-app-borszatitancsads-1-1796421432524`
+- **Régió:** `europe-west1`
+- **CPU:** 1 vCPU
+- **Memória:** 512 MiB
+- **Maximális példányszám:** 3
+- **Port:** 8080
 
-**A telepítés adatai:**
+A telepítés eredményeként létrejött a Cloud Run szolgáltatás.
 
-| Beállítás | Érték |
-|---|---|
-| Platform | Google Cloud Run |
-| Régió | `europe-west1` |
-| Szolgáltatás neve | `genai-app-borszatitancsads-1-1796421432524` |
-| Aktív revízió | `genai-app-borszatitancsads-1-1796421432524-00002-7dg` |
-| CPU | 1 vCPU |
-| Memória | 512 MiB |
-| Maximális példányszám | 3 |
-| Konténerport | 8080 |
-| Hitelesítés | Identity-Aware Proxy (IAP) |
+![Cloud Run telepítés](./images/02-cloud-run-telepites.png)
 
-**Telepítés eredménye:** a Cloud Run szolgáltatás sikeresen létrejött és elindult.
+## 4. A Cloud Run szolgáltatás ellenőrzése
 
-> [!NOTE]
-> A Cloud Run állapotjelzései szerint a szolgáltatás, a konfiguráció és az útvonalak is sikeresen elkészültek. A böngészős hozzáférés tesztelése azonban nem járt sikerrel.
+A telepítés után ellenőriztem a szolgáltatás állapotát a Google Cloud Console felületén.
 
-## 4. A webalkalmazás működése
+A szolgáltatás állapota a telepítés után sikeres volt, a konfiguráció és az útvonalbeállítás is elkészült.
 
-A létrehozott alkalmazás több Google Cloud szolgáltatás együttműködésével működik:
+A futtatókörnyezet Python és Uvicorn alapú, a szolgáltatás a 8080-as porton fogadja a kéréseket.
 
-1. A felhasználó megnyitja a webalkalmazást.
-2. Megadja a bőrtípusát vagy a bőrproblémáját.
-3. A webalkalmazás továbbítja a kérést a Gemini-modellnek a Vertex AI szolgáltatáson keresztül.
-4. A Gemini elkészíti a választ.
-5. A webalkalmazás megjeleníti az eredményt.
-
-A Cloud Run a webalkalmazás futtatására és kiszolgálására szolgál. A Gemini-modell nem a Cloud Run konténerében fut, hanem a Vertex AI szolgáltatáson keresztül érhető el.
+![Cloud Run szolgáltatás](./images/03-cloud-run-szolgaltatas.png)
 
 ## 5. Hozzáférés és hitelesítés
 
-Az alkalmazás védelméhez az Identity-Aware Proxy (IAP) szolgáltatást használtam.
+A webalkalmazás hozzáférésének szabályozásához Identity-Aware Proxy (IAP) hitelesítést állítottam be.
 
-Az IAP feladata, hogy ellenőrizze a felhasználó személyazonosságát és hozzáférési jogosultságát, mielőtt az alkalmazás elérhetővé válna.
+A hozzáféréshez szükséges jogosultságokat a Google Cloud IAM rendszerében konfiguráltam. A beállítás célja, hogy az alkalmazást csak az arra jogosult felhasználók érhessék el.
 
-A konfiguráció során elvégeztem a következő lépéseket:
-
-- IAP szolgáltatásidentitás létrehozása.
-- Az IAP szolgáltatásfiókjának Cloud Run Invoker jogosultságának beállítása.
-- Saját Google-fiók hozzáadása az IAP hozzáférési jogosultságaihoz.
-- OAuth-konfiguráció létrehozása a Google Auth Platformon.
-
-A beállított fontosabb szerepkörök:
-
-| Szerepkör | Feladat |
-|---|---|
-| `roles/iap.httpsResourceAccessor` | Az IAP által védett alkalmazás felhasználói elérésének engedélyezése |
-| `roles/run.invoker` | A Cloud Run szolgáltatás meghívásának engedélyezése az IAP szolgáltatásidentitása számára |
-
-> [!NOTE]
-> A szükséges jogosultságokat ellenőriztem, és a parancsok sikeresen lefutottak. Ennek ellenére a böngészős hozzáférés továbbra sem működik.
+![IAP jogosultságok](./images/04-iap-jogosultsag.png)
 
 ## 6. Tesztelés és eredmények
 
-### 6.1. Prompt tesztelése
+A telepítés után megpróbáltam megnyitni a webalkalmazást, és ellenőriztem a hozzáférést.
 
-A promptot a Vertex AI Studio felületén teszteltem. A bemeneti változó megadásával a Gemini megfelelő választ adott a bőrápolási témában.
+A tesztelés során a szolgáltatás elindult, azonban a webes felület elérésekor jogosultsági hiba jelentkezett.
 
-<text>**Eredmény:** sikeres.</text>
+A böngészőben megjelenő hibaüzenet:
 
-### 6.2. Cloud Run telepítés tesztelése
+`Forbidden: Your client does not have permission to get URL / from this server.`
 
-A Cloud Run szolgáltatás létrejött, a konténer elindult, és a szolgáltatás állapota sikeres telepítést jelzett.
+A Cloud Run naplóiban a főoldal eléréséhez kapcsolódó 403-as válaszok is megjelentek.
 
-A naplókban a következő események jelentek meg:
+![Hozzáférési hiba](./images/05-hozzaferesi-hiba.png)
 
-- `Application startup complete`
-- `Default STARTUP TCP probe succeeded`
-- `Ready: True`
-- `ConfigurationsReady: True`
-- `RoutesReady: True`
+## 7. A tapasztalt probléma
 
-<text>**Eredmény:** a telepítés sikeres.</text>
+A telepítés technikai része sikeresen lezajlott, a Cloud Run szolgáltatás létrejött és futó állapotba került. A webalkalmazás tényleges elérése azonban a tesztelés során nem működött megfelelően.
 
-### 6.3. Webalkalmazás böngészős tesztelése
+A jogosultságok és az IAP-beállítások ellenőrzése ellenére a 403-as hiba továbbra is jelentkezett.
 
-Az alkalmazás URL-jének megnyitásakor a hitelesítés után a következő hibaüzenet jelent meg:
+A hiba pontos okát nem sikerült egyértelműen megállapítani, ezért nem állítható, hogy a webalkalmazás teljes funkcionalitása sikeresen tesztelve lett.
 
-```text
-Error: Forbidden
+## 8. Összegzés – saját megfigyelések
 
-Your client does not have permission to get URL `/` from this server.
-```
+A feladat során megismertem, hogyan lehet egy Agent Studio-ban létrehozott mesterségesintelligencia-alapú alkalmazást Google Cloud Runra telepíteni.
 
-A korábbi hozzáférési teszt során `You don't have access` hibaüzenet is megjelent.
+A gyakorlat során tapasztaltam, hogy a sikeres telepítés önmagában még nem garantálja a webalkalmazás elérhetőségét. A hozzáférési jogosultságok és a hitelesítés megfelelő beállítása szintén fontos része a folyamatnak.
 
-A Cloud Run naplókban a fő
+Bár a webalkalmazás elérése nem működött megfelelően, a telepítés és a kapcsolódó GCP-beállítások során hasznos gyakorlati tapasztalatokat szereztem.
