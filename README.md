@@ -20,4 +20,18 @@ A Google Cloud egyik kiemelt területe napjainkban a **mesterséges intelligenci
 
 - **Vision AI és Speech AI:** képek, videók és beszéd feldolgozása, felismerése.
 
-A Google Cloud AI-eszközeivel tehát nemcsak kész modelleket lehet használni, hanem **saját AI-alapú alkalmazásokat és automatizált folyamatokat
+A Google Cloud AI-eszközeivel tehát nemcsak kész modelleket lehet használni, hanem **saját AI-alapú alkalmazásokat és automatizált folyamatokat is lehet építeni**.
+
+## Tartalomjegyzék
+
+1. [Promptok gyakorlása Agent Studio-ban](./1-feladat/README.md)
+
+## Hasznos hivatkozások
+
+- [Google Cloud hivatalos oldala](https://cloud.google.com/)
+- [Google Cloud Console](https://console.cloud.google.com/)
+- [Google Cloud dokumentáció](https://docs.cloud.google.com/)
+- [Google Cloud termékek](https://cloud.google.com/products)
+- [Google Cloud AI és Machine Learning](https://cloud.google.com/products/ai)
+- [Generatív AI a Google Cloudban](https://cloud.google.com/ai/generative-ai)
+- [Google Cloud árkalkulátor](https://cloud.google.com/products/calculator)
