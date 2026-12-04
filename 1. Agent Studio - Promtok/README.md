@@ -139,9 +139,9 @@ A harmadik válasz pontosan követte a kért formátumot. A táblázatban mindh�
 
 | Szempont | 1. prompt | 2. prompt | 3. prompt |
 |---|---|---|---|
-| Pontosság | [
+| Pontosság |
 
-Sok fontos tényezőt felsorol, szakmailag részletes, de néhány állítása leegyszerűsítő.] | [Értékelés] | [Értékelés] |
+Sok fontos tényezőt felsorol, szakmailag részletes, de néhány állítása leegyszerűsítő. | [Értékelés] | [Értékelés] |
 | Részletesség | [Értékelés] | [Értékelés] | [Értékelés] |
 | Áttekinthetőség | [Értékelés] | [Értékelés] | [Értékelés] |
 
