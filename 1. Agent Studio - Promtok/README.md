@@ -95,8 +95,17 @@ A táblázat alatt röviden foglald össze, hogy ezek közül melyiknek lehet a 
 
 ### 5.2. A modell válasza
 
-[Ide kerül a Gemini teljes válasza.]
+Íme a szőlő minőségét és a bor ízét meghatározó három legfontosabb tényező összefoglalása:
 
+| Tényező | Hogyan befolyásolja a szőlőt? | Milyen hatással van a borra? |
+| :--- | :--- | :--- |
+| **1. Időjárás** | A napsütéses órák száma, a hőmérséklet és a csapadék mennyisége irányítja a szőlő érési ütemét, valamint a bogyók cukor- és savtartalmának egyensúlyát. A túl sok eső felhígíthatja a szemeket, míg a meleg, napos idő segíti a cukrok és az ízanyagok koncentrálódását. | Meghatározza a bor testességét, alkoholtartalmát és savgerincét, valamint létrehozza az úgynevezett évjárat-különbségeket. A melegebb évek/régiók lágyabb, lekvárosabb, magasabb alkoholtartalmú borokat adnak, míg a hűvösebbek élénkebb, frissebb, ropogósabb savú tételeket eredményeznek. |
+| **2. Talaj** | Szabályozza a tőkék víz- és tápanyagellátását, valamint a talajfelszín hőmegtartó és fényvisszaverő képességét. A szegényesebb, jó vízelvezetésű (pl. köves, meszes vagy vulkáni) talaj mélyre nyúló gyökérzetre kényszeríti a növényt, ami kisebb bogyókat, de koncentráltabb beltartalmat hoz létre. | Finomhangolja a bor szerkezetét, egyensúlyát és karakterét, gyakran egyedi ásványos (minerális), sós vagy tüzes jegyeket kölcsönözve neki. Míg például az agyagos talaj kerekebb, teltebb borokat adhat, addig a vulkáni vagy meszes talajok feszesebb, elegánsabb savszerkezetet eredményeznek. |
+| **3. Szőlőfajta** | Genetikailag meghatározza a bogyó méretét, a héj vastagságát, a színanyagok és a csersav (tannin) mennyiségét, valamint az elsődleges aromavegyületeket. Emellett ettől függ az is, hogy a növény korán vagy későn érik, és mennyire ellenálló a betegségekkel szemben. | Ez adja a bor alapvető fajtajellegét: a színét, a tanninstruktúráját és a legkönnyebben felismerhető illat- és ízjegyeit. Ettől lesz például egy Irsai Olivér intenzíven muskotályos és könnyed, egy Cabernet Sauvignon pedig mély színű, fekete bogyós gyümölcsökre emlékeztető és csersavas. |
+
+### Melyiknek van a legnagyobb hatása a bor végső ízére?
+
+A bor alapvető karakterét és elsődleges ízvilágát leginkább a **szőlőfajta** határozza meg, hiszen ez adja meg az aromák, a savak és a csersavak genetikai keretrendszerét (egy Pinot Noir soha nem lesz olyan nehéz és tanninos, mint egy Shiraz, bármilyen talajon is terem). Ugyanakkor az adott fajtán belüli minőségi különbségekért és az egyediségért egy-egy konkrét évben az **időjárás** felel a leginkább: egy szélsőségesen csapadékos, fagyos vagy aszályos évjárat még a legjobb szőlőfajtát és a legkiválóbb talajt is képes felülírni, drasztikusan megváltoztatva a bor végső ízét és minőségét.
 ### 5.3. Saját megfigyelések
 
 [Ide írom le, hogy mennyire tartotta be a modell a kért táblázatos formátumot.]
