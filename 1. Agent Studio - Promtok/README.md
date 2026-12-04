@@ -156,7 +156,7 @@ A bor alapvető karakterét és elsődleges ízvilágát leginkább a **szőlőf
 
 A modell tesztelése után ellenőriztem a Google Cloud Console Billing menüpontjában a költségeket.
 
-Billing → Reports → Live costs by SKU.
+`Billing → Reports → Live costs by SKU.`
 
 <img width="1138" height="710" alt="Képernyőfotó 2026-12-04 - 13 50 22" src="https://github.com/user-attachments/assets/c412eb6e-e538-4951-ab2e-1f375f20c4e1" />
 
