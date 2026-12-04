@@ -4,34 +4,19 @@ Agent Studio segítségével létrehozott és **Google Cloud Run**-ra telepítet
 
 ---
 
-## 1. Projekt áttekintés és cél
+## 1. Célok
 
-* **Alkalmazás témája:** Személyre szabott bőrápolási tanácsadás generatív AI segítségével (Gemini modell).
-* **Platform:** Google Cloud – Vertex AI Studio / Agent Studio & Cloud Run.
+* **Alkalmazás témája:** Személyre szabott borápolási tanácsadás generatív AI segítségével (Gemini modell).
+* **Platform:** Google Cloud – Agent Studio & Cloud Run.
 * **Projektazonosító (Project ID):** `agent-studio-teszt`
 * **Projektszám (Project Number):** `845699368634`
 * **Régió:** `europe-west1`
-* **Fejlesztő / Tesztelő fiók:** `benedek600@gmail.com`
-
----
-
-## 2. Repó struktúra (javasolt felépítés)
-
-```text
-.
-├── README.md                     # Teljes projekt- és hibadokumentáció (4., 5., 6. pont)
-├── docs/
-│   ├── architecture.md           # Részletes architektúra és IAP működési folyamat
-│   └── cloud-run-service.yaml    # Tisztított Cloud Run szolgáltatás leíró (titkos kulcsok nélkül)
-└── .gitignore                    # Érzékeny adatok és lokális fájlok kizárása
-```
-
----
+* **Tesztelő fiók:** `benedek600@gmail.com`
 
 ## 3. Telepítés és konfiguráció (4. pont)
 
 ### 3.1. Prompt létrehozása és mentése
-1. A **Vertex AI Studio / Agent Studio** felületén (`europe-west1` régióban) létrehoztam a bőrápolási tanácsadó promptot bemeneti változóval (pl. bőrtípus / bőrprobléma megadásához).
+1. A **Vertex AI Studio / Agent Studio** felületén (`europe-west1` régióban) létrehoztam a borápolási tanácsadó promptot bemeneti változóval (pl. bőrtípus / bőrprobléma megadásához).
 2. A promptot elmentettem a projektben (`aiplatform.googleapis.com/prompt-id: projects/845699368634/locations/europe-west1/datasets/1950142201535135744`).
 
 ### 3.2. Telepítés Cloud Runra
