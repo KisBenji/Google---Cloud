@@ -139,11 +139,9 @@ A harmadik válasz pontosan követte a kért formátumot. A táblázatban mindh�
 
 | Szempont | 1. prompt | 2. prompt | 3. prompt |
 |---|---|---|---|
-| Pontosság |
-
-Sok fontos tényezőt felsorol, szakmailag részletes, de néhány állítása leegyszerűsítő. | [Értékelés] | [Értékelés] |
-| Részletesség | [Értékelés] | [Értékelés] | [Értékelés] |
-| Áttekinthetőség | [Értékelés] | [Értékelés] | [Értékelés] |
+| Pontosság | Sok fontos tényezőt felsorol, szakmailag részletes, de néhány állítása leegyszerűsítő. | A három megadott témát jól bemutatja, bár néhány példa általánosít. | Jól összefoglalja a három tényezőt, de a talaj és az ásványos íz kapcsolatát érdemes óvatosan kezelni. |
+| Részletesség | Nagyon részletes, a szőlőművelést és a borkészítést is bemutatja. | Közepesen részletes, minden ponthoz példát ad. | Tömör, a táblázatban a legfontosabb információkat foglalja össze. |
+| Áttekinthetőség | Sok információt tartalmaz, de hosszú és kezdőként nehezebben olvasható. | Jól tagolt, egyszerű és könnyen követhető. | A táblázatos forma miatt gyorsan áttekinthető és összehasonlítható. |
 
 ### Saját értékelés
 
