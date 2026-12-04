@@ -159,3 +159,4 @@ Billing → Reports → Live costs by SKU.
 
 <img width="1138" height="710" alt="Képernyőfotó 2026-12-04 - 13 50 22" src="https://github.com/user-attachments/assets/c412eb6e-e538-4951-ab2e-1f375f20c4e1" />
 
+<img width="1118" height="147" alt="Képernyőfotó 2026-12-04 - 13 58 02" src="https://github.com/user-attachments/assets/151c0312-b5d6-4356-8987-97021cc350b6" />
