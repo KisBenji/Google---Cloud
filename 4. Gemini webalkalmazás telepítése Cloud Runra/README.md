@@ -1,4 +1,4 @@
-# 4. feladat – Gemini-alapú webalkalmazás létrehozása és telepítése Cloud Runra
+# Gemini webalkalmazás létrehozása és telepítése Cloud Runra
 
 ## 1. A feladat célja
 
