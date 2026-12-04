@@ -1,88 +1,122 @@
-# Agent Studio – Borápolási tanácsadó Webalkalmazás (Cloud Run)
+# 4. feladat – Gemini-alapú webalkalmazás létrehozása és telepítése Cloud Runra
 
-Agent Studio segítségével létrehozott és **Google Cloud Run**-ra telepített generatív AI webalkalmazás dokumentációját, konfigurációs adatait és a tesztelés során szerzett tapasztalatokat tartalmazza.
+## 1. A feladat célja
 
----
+A feladat célja egy Gemini-modellre épülő, változó bemenetet használó prompt létrehozása a Google Cloud Vertex AI Studio / Agent Studio felületén, majd az abból generált webalkalmazás telepítése a Google Cloud Run szolgáltatásra.
 
-## 1. Célok
+Az alkalmazás témája a bőrápolási tanácsadás. A felhasználó a saját bőrtípusának vagy bőrproblémájának megadásával kérhet általános tanácsokat a Gemini-modelltől.
 
-* **Alkalmazás témája:** Személyre szabott borápolási tanácsadás generatív AI segítségével (Gemini modell).
-* **Platform:** Google Cloud – Agent Studio & Cloud Run.
-* **Projektazonosító (Project ID):** `agent-studio-teszt`
-* **Projektszám (Project Number):** `845699368634`
-* **Régió:** `europe-west1`
-* **Tesztelő fiók:** `benedek600@gmail.com`
+A webalkalmazást hitelesítéshez kötött hozzáféréssel, az Identity-Aware Proxy (IAP) segítségével szerettem volna elérhetővé tenni.
 
-## 3. Telepítés és konfiguráció (4. pont)
+## 2. A prompt létrehozása
 
-### 3.1. Prompt létrehozása és mentése
-1. A **Vertex AI Studio / Agent Studio** felületén (`europe-west1` régióban) létrehoztam a borápolási tanácsadó promptot bemeneti változóval (pl. bőrtípus / bőrprobléma megadásához).
-2. A promptot elmentettem a projektben (`aiplatform.googleapis.com/prompt-id: projects/845699368634/locations/europe-west1/datasets/1950142201535135744`).
+A Vertex AI Studio / Agent Studio felületén létrehoztam egy bőrápolási tanácsadó promptot.
 
-### 3.2. Telepítés Cloud Runra
-A mentett promptból a **Deploy as web app** funkcióval indítottam el a telepítést, **hitelesítéshez kötött hozzáféréssel (Identity-Aware Proxy – IAP)**.
+A prompt egy bemeneti változót használ, amely lehetővé teszi, hogy a felhasználó különböző bőrtípusokkal vagy bőrproblémákkal kapcsolatban kérjen tanácsot.
 
-* **Cloud Run szolgáltatás neve:** `genai-app-borszatitancsads-1-1796421432524`
-* **Aktív revízió:** `genai-app-borszatitancsads-1-1796421432524-00002-7dg`
-* **Konténerkép (Artifact Registry):** `europe-west1-docker.pkg.dev/agent-studio-teszt/cloud-run-source-deploy/genai-app-borszatitancsads-1-1796421432524`
-* **Erőforrás-korlátok:** `1 vCPU` (`1000m`), `512 MiB` memória, max. 3 példány (`maxScale: 3`), `8080`-as port.
-* **Állapot:** Sikeresen telepítve és elindítva (`Ready: True`, `ConfigurationsReady: True`, `RoutesReady: True`).
-* **Alapértelmezett Cloud Run URL (kulcs nélkül):**
-  `https://genai-app-borszatitancsads-1-1796421432524-wqq47avaeq-ew.a.run.app`
+A promptot elmentettem a Google Cloud projektben.
 
-> **Biztonsági megjegyzés:** A dokumentáció és a repository szigorúan nem tartalmazza a *Manage App* felületen generált `?key=SECRET_KEY` paramétert.
+**A prompt főbb beállításai:**
+- Téma: bőrápolási tanácsadás
+- Modell: Gemini – a pontos modellváltozat a Studio felületén ellenőrizhető
+- Bemenet: változóként megadott bőrtípus vagy bőrprobléma
+- Nyelv: magyar
 
----
+> [!NOTE]
+> A prompt létrehozása és mentése sikeres volt. A prompt tesztelése során a modell megfelelő választ adott.
 
-## 4. Architektúra és működés (5. pont)
+## 3. Webalkalmazás telepítése Cloud Runra
 
-Az Agent Studio automatizált telepítője a következő komponensekből építi fel a megoldást:
+A mentett promptból a Vertex AI Studio / Agent Studio **Deploy as web app** funkciójával webalkalmazást hoztam létre.
 
-1. **Forráskód és konténerizáció:** A Cloud Build a Google Cloud Storage bucketből (`run-sources-agent-studio-teszt-europe-west1`) felépíti a Python/Uvicorn alapú webalkalmazás konténerképét, és eltárolja az **Artifact Registry**-ben.
-2. **Cloud Run futtatási környezet:** A konténer a `0.0.0.0:8080` porton indul el (`INFO: Uvicorn running on http://0.0.0.0:8080`), és a startup TCP próba sikeresen lefut (`Default STARTUP TCP probe succeeded`).
-3. **Hitelesítés és hozzáférés-védelem (IAP):**
-   * A szolgáltatáson engedélyezve van az Identity-Aware Proxy (`run.googleapis.com/iap-enabled: "true"`).
-   * A bejövő kérések először az IAP / Google OAuth hitelesítési rétegen haladnak át, amely ellenőrzi a felhasználó jogosultságát (`IAP-secured Web App User` – `roles/iap.httpsResourceAccessor`), majd az IAP Service Agent (`service-845699368634@gcp-sa-iap.iam.gserviceaccount.com`) a `Cloud Run Invoker` (`roles/run.invoker`) szerepkör segítségével továbbítja a kérést a konténer felé.
+A telepítés során hitelesítéshez kötött hozzáférést választottam az Identity-Aware Proxy (IAP) használatával.
 
----
+**A telepítés adatai:**
 
-## 5. Tesztelés, hibák és korlátok dokumentációja (6. pont)
+| Beállítás | Érték |
+|---|---|
+| Platform | Google Cloud Run |
+| Régió | `europe-west1` |
+| Szolgáltatás neve | `genai-app-borszatitancsads-1-1796421432524` |
+| Aktív revízió | `genai-app-borszatitancsads-1-1796421432524-00002-7dg` |
+| CPU | 1 vCPU |
+| Memória | 512 MiB |
+| Maximális példányszám | 3 |
+| Konténerport | 8080 |
+| Hitelesítés | Identity-Aware Proxy (IAP) |
 
-### 5.1. Megfigyelt viselkedés és hibaüzenetek
-Bár a Cloud Run szolgáltatás és maga a konténer hibátlanul elindult (`Application startup complete`, `Ready: True`), a böngészős megnyitás során hozzáférési blokkolásba ütköztem:
+**Telepítés eredménye:** a Cloud Run szolgáltatás sikeresen létrejött és elindult.
 
-1. **Kezdeti megnyitáskor:**
-   * `Error code 11` / `You don't have access` (`User: benedek600@gmail.com`).
-2. **OAuth és IAP jogosultságok beállítása után (tiszta inkognitóablakban is):**
-   * A Google-fiók hitelesítése sikeresen lefutott (bejelentkezés megtörtént), azonban közvetlenül utána a szerver a következő hibát adta vissza mind az alap URL-re, mind a *Manage App* felületről indított URL-re:
-   ```text
-   Error: Forbidden
-   Your client does not have permission to get URL / from this server.
-   ```
-3. **Cloud Run naplóelemzés (Logs):**
-   * A Cloud Run naplók megerősítették, hogy a `GET /` és `GET /favicon.ico` kérések `0 ms` feldolgozási idővel **`403` (Forbidden)** státuszkóddal utasítódtak el — azaz még a konténer elérése előtt, a Cloud Run / IAP hozzáférési peremrétegen akadtak el.
+> [!NOTE]
+> A Cloud Run állapotjelzései szerint a szolgáltatás, a konfiguráció és az útvonalak is sikeresen elkészültek. A böngészős hozzáférés tesztelése azonban nem járt sikerrel.
 
-### 5.2. Elvégzett hibakeresési lépések
-* **OAuth Consent Screen ellenőrzése:** A `benedek600@gmail.com` fiók felvétele a *Test users* listába (*Testing* státusz mellett).
-* **IAM szerepkörök beállítása:**
-  * Felhasználói szinten az `IAP-secured Web App User` (`roles/iap.httpsResourceAccessor`) szerepkör ellenőrzése.
-  * Az IAP Service Agent (`service-845699368634@gcp-sa-iap.iam.gserviceaccount.com`) számára a `Cloud Run Invoker` (`roles/run.invoker`) szerepkör ellenőrzése/beállítása.
-* **Tiszta újratelepítés és inkognitós teszt:** A korábbi példány törlése után újbóli telepítés (`genai-app-borszatitancsads-1-1796421432524`), valamint tesztelés több fióktól mentes inkognitóablakból és a Vertex AI Studio *Manage App* felületéről.
-* **Szabálykövetés:** A biztonsági és platformszintű korlátozások megkerülésével (pl. nyilvános/nem hitelesített kényszerítéssel vagy túlzott `Owner` jogosultság osztásával) nem éltem.
+## 4. A webalkalmazás működése
 
-### 5.3. Következtetés és lehetséges következő lépések
-* A `0 ms` idejű `403` válaszok és a sikeres OAuth-belépés utáni elutasítás arra utalnak, hogy az **Agent Studio Preview** webalkalmazás-telepítés és az IAP-integráció között személyes (`@gmail.com`) fiók / projekt szintű jogosultsági vagy előzetes (*Preview*) korlátozás áll fenn.
-* **Lehetséges következő lépések éles vagy szervezeti környezetben:**
-  1. Tesztelés Google Workspace (szervezeti) fiókkal, ahol a szervezeti OAuth *Internal* mód és az IAP erőforrás-házirendek teljes körűen támogatottak.
-  2. Az IAP erőforrás-szintű házirend (*Security > Identity-Aware Proxy*) és a Cloud Run IAP-integráció állapotának felülvizsgálata projekt-adminisztrátorral.
+A létrehozott alkalmazás több Google Cloud szolgáltatás együttműködésével működik:
 
----
+1. A felhasználó megnyitja a webalkalmazást.
+2. Megadja a bőrtípusát vagy a bőrproblémáját.
+3. A webalkalmazás továbbítja a kérést a Gemini-modellnek a Vertex AI szolgáltatáson keresztül.
+4. A Gemini elkészíti a választ.
+5. A webalkalmazás megjeleníti az eredményt.
 
-## 6. Erőforrás-takarítás (Cleanup)
+A Cloud Run a webalkalmazás futtatására és kiszolgálására szolgál. A Gemini-modell nem a Cloud Run konténerében fut, hanem a Vertex AI szolgáltatáson keresztül érhető el.
 
-A gyakorlat befejezése és a dokumentáció rögzítése után a felesleges költségek elkerülése érdekében az alábbi erőforrások törlése javasolt a `agent-studio-teszt` projektben (`europe-west1`):
+## 5. Hozzáférés és hitelesítés
 
-1. **Cloud Run:** `genai-app-borszatitancsads-1-1796421432524` szolgáltatás törlése.
-2. **Artifact Registry:** `cloud-run-source-deploy` repóban található konténerképek törlése.
-3. **Cloud Storage:** `run-sources-agent-studio-teszt-europe-west1` bucketben lévő forrás-archívumok törlése.
-4. **Vertex AI Studio:** Mentett teszt prompt eltávolítása (opcionális).
+Az alkalmazás védelméhez az Identity-Aware Proxy (IAP) szolgáltatást használtam.
+
+Az IAP feladata, hogy ellenőrizze a felhasználó személyazonosságát és hozzáférési jogosultságát, mielőtt az alkalmazás elérhetővé válna.
+
+A konfiguráció során elvégeztem a következő lépéseket:
+
+- IAP szolgáltatásidentitás létrehozása.
+- Az IAP szolgáltatásfiókjának Cloud Run Invoker jogosultságának beállítása.
+- Saját Google-fiók hozzáadása az IAP hozzáférési jogosultságaihoz.
+- OAuth-konfiguráció létrehozása a Google Auth Platformon.
+
+A beállított fontosabb szerepkörök:
+
+| Szerepkör | Feladat |
+|---|---|
+| `roles/iap.httpsResourceAccessor` | Az IAP által védett alkalmazás felhasználói elérésének engedélyezése |
+| `roles/run.invoker` | A Cloud Run szolgáltatás meghívásának engedélyezése az IAP szolgáltatásidentitása számára |
+
+> [!NOTE]
+> A szükséges jogosultságokat ellenőriztem, és a parancsok sikeresen lefutottak. Ennek ellenére a böngészős hozzáférés továbbra sem működik.
+
+## 6. Tesztelés és eredmények
+
+### 6.1. Prompt tesztelése
+
+A promptot a Vertex AI Studio felületén teszteltem. A bemeneti változó megadásával a Gemini megfelelő választ adott a bőrápolási témában.
+
+<text>**Eredmény:** sikeres.</text>
+
+### 6.2. Cloud Run telepítés tesztelése
+
+A Cloud Run szolgáltatás létrejött, a konténer elindult, és a szolgáltatás állapota sikeres telepítést jelzett.
+
+A naplókban a következő események jelentek meg:
+
+- `Application startup complete`
+- `Default STARTUP TCP probe succeeded`
+- `Ready: True`
+- `ConfigurationsReady: True`
+- `RoutesReady: True`
+
+<text>**Eredmény:** a telepítés sikeres.</text>
+
+### 6.3. Webalkalmazás böngészős tesztelése
+
+Az alkalmazás URL-jének megnyitásakor a hitelesítés után a következő hibaüzenet jelent meg:
+
+```text
+Error: Forbidden
+
+Your client does not have permission to get URL `/` from this server.
+```
+
+A korábbi hozzáférési teszt során `You don't have access` hibaüzenet is megjelent.
+
+A Cloud Run naplókban a fő
