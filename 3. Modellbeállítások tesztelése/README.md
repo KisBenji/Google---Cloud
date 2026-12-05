@@ -2,7 +2,7 @@
 
 ## 1. Cél
 
-Agent Studio-ban elérhető modellbeállítások megismerése és annak megfigyelése, hogy ezek hogyan befolyásolják a Gemini válaszait.
+Agent Studioban elérhető modellbeállítások megfigyelése, hogy ezek hogyan befolyásolják a Gemini válaszait.
 
 A teszt során ugyanazt a borászati kérdést használtam, és külön-külön változtattam meg a konfigurációs beállításokat. Nem a legjobb beállítást szerettem volna megtalálni, hanem azt vizsgáltam, hogy milyen különbségeket okoznak az egyes módosítások.
 
@@ -97,7 +97,7 @@ A Sauvignon Blanc erjesztésével kapcsolatos kérdés ártalmatlan, szakmai té
 - A Stop sequence egy megadott szövegrészletnél megszakíthatja a generálást.
 - A Safety filter a káros vagy nem megfelelő tartalmak kiszűrésére szolgál.
 
-A tesztelésből láthatjuk, hogy a modell válaszát nemcsak a prompt, hanem a konfigurációs beállítások is jelentősen befolyásolják. Fontos azonban, hogy a beállításokat a feladat céljához igazítsuk, mert egy túl szigorú korlátozás a válasz minőségét és teljességét is ronthatja.
+A modell válaszát nemcsak a prompt, hanem a konfigurációs beállítások is jelentősen befolyásolják. Fontos azonban, hogy a beállításokat a feladat céljához igazítsuk, mert egy túl szigorú korlátozás a válasz minőségét és teljességét is ronthatja.
 
 
 ## Dokumentáció
