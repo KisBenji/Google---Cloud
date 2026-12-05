@@ -41,51 +41,36 @@ A telepítés során létrejött a Cloud Run szolgáltatás. Az alkalmazás köz
 
 <img width="727" height="114" alt="Képernyőfotó 2026-12-05 - 9 39 21" src="https://github.com/user-attachments/assets/4088c769-6c2a-41b6-9a76-739e5d98de07" />
 
-## 4. A telepítés során tapasztalt hiba
-
-A Cloud Run szolgáltatás közvetlen megnyitásakor a következő hibaüzenet jelent meg:
-
-```text
-Error: Forbidden
-
-Your client does not have permission to get URL / from this server.
-```
-
 A Cloud Run naplójában az alábbi figyelmeztetés is megjelent:
 
 ```text
 The request was not authenticated. Either allow unauthenticated invocations or set the proper Authorization header. The IAM principal lacks {run.routes.invoke} permission.
 ```
 
-A hiba alapján a kérés hitelesítése vagy a szolgáltatás meghívásához szükséges jogosultság nem volt megfelelő.
+## Jogosultságok ellenőrzése és hibakeresés
 
-## 5. Az eddig elvégzett hibakeresés
+A hiba jelentkezése után ellenőriztem a Google Cloud projekt jogosultságait, és a Google hivatalos telepítési dokumentációja alapján hozzáadtam a szükséges szerepköröket.
 
-A hiba elhárítására az alábbi lépéseket végeztem el:
+Ellenőriztem a saját felhasználói fiókom jogosultságait, valamint a telepítéshez használt szolgáltatásfiók beállításait. A saját fiókomhoz hozzáadtam a Cloud Run Invoker szerepkört is.
 
-1. Ellenőriztem, hogy a megfelelő Google Cloud projekt van-e kiválasztva.
-2. A Cloud Shellben a `gcloud config get-value project` parancs eredménye `agent-studio-teszt` lett.
-3. Ellenőriztem a Cloud Shell működését az `echo TESZT` paranccsal.
-4. A saját Google-fiókomhoz hozzáadtam a Cloud Run Invoker (`roles/run.invoker`) szerepkört a projekt IAM-beállításainál.
-5. Újra megpróbáltam megnyitni az alkalmazást az Agent Studio Manage web app felületéről.
-6. Megpróbáltam használni a **Set up local access via Cloud Shell** lehetőséget is.
+A jogosultságok beállítása után ismét megpróbáltam megnyitni az alkalmazást, de a hiba továbbra is fennállt.
 
-A helyi hozzáférés beállításakor új Cloud Shell-lap nyílt meg, de a dokumentáció szerint automatikusan átadandó parancs nem jelent meg a terminálban. A parancs kézi beillesztésével sem sikerült elindítani a hozzáférést.
+A Google dokumentációja alapján ezután megpróbáltam a Set up local access via Cloud Shell lehetőséget használni. A leírás szerint ennek a funkciónak automatikusan létre kell hoznia és át kell adnia a szükséges parancsot a Cloud Shell terminálnak.
 
-A jogosultság hozzáadása után a böngészős megnyitás továbbra is `Forbidden` hibát adott.
+Nálam azonban a Cloud Shell megnyitása után a dokumentáció szerinti parancs nem jelent meg. Többször újra megpróbáltam a helyi hozzáférés beállítását, ellenőriztem a megfelelő Google-fiókot és a projektazonosítót, valamint a Cloud Shell működését is. A terminál önálló parancsok futtatására működött, de az Agent Studio által generált parancs automatikus átadása nem sikerült.
 
-**Képernyőképek helye:**
+<img width="628" height="90" alt="Képernyőfotó 2026-12-05 - 10 01 11" src="https://github.com/user-attachments/assets/a9d2aee9-2e5e-433d-8561-b98bc372d94f" />
 
-- `images/03-cloud-run-forbidden.png`
-- `images/04-cloud-run-log.png`
-- `images/05-iam-role.png`
-- `images/06-cloud-shell.png`
 
-## 6. A hiba lehetséges oka
+A hozzáférés megoldásához felmerült a nyilvános elérés engedélyezése is, de ezt nem választottam, mert a feladat célja a hitelesítéshez kötött hozzáférés kipróbálása, és nem szerettem volna az alkalmazást bárki számára elérhetővé tenni.
+
+A próbálkozások után az alkalmazás továbbra sem volt megnyitható.
+
+## Hivatalos dokumentáció
 
 A Google Agent Studio hivatalos dokumentációja alapján az Agent Studio Public Preview verziójában a webalkalmazások hozzáférés-kezelése korlátozott lehet.
 
-A dokumentáció szerint hitelesítéshez kötött hozzáférés esetén előfordulhat, hogy az alkalmazás közvetlen Cloud Run URL-je nem nyitható meg, és a helyi Cloud Shell-proxy használata szükséges.
+A dokumentáció szerint hitelesítéshez kötött hozzáférés esetén előfordulhat, hogy az alkalmazás közvetlen Cloud Run URL-je nem nyitható meg, és a helyi Cloud Shell proxy használata szükséges.
 
 Ez összhangban van azzal, hogy a közvetlen URL megnyitása `Forbidden` hibát eredményezett.
 
@@ -93,28 +78,15 @@ A helyi hozzáférés beállítására szolgáló Agent Studio-menüpont azonban
 
 Ez jelenleg feltételezett magyarázat, nem bizonyított végleges ok.
 
-**Hivatalos dokumentáció:**
-
 [Deploy a prompt as a web app – Google Cloud](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/deploy-vais-prompt)
 
-## 7. A Cloud Run és a Gemini működésének magyarázata
+## A Cloud Run és a Gemini működése
 
-A Cloud Run nem magát a Gemini-modellt futtatja.
+A Cloud Run nem magát a modellt futtatja.
 
 A Cloud Run a telepített webalkalmazás kiszolgálásáért felel. Fogadja a felhasználó böngészőjéből érkező kéréseket, kezeli az alkalmazás működését, és biztosítja a webes felület elérhetőségét.
 
-A Gemini-modell hívása a Google Cloud által biztosított modellkiszolgáló infrastruktúrán történik. A webalkalmazás továbbítja a felhasználó által megadott adatot és a promptot a modell felé, majd megjeleníti a kapott választ.
+A modell hívása a Google Cloud által biztosított modellkiszolgáló infrastruktúrán történik. A webalkalmazás továbbítja a felhasználó által megadott adatot és a promptot a modell felé, majd megjeleníti a választ.
 
-Tehát a Cloud Run az alkalmazást futtatja, a Gemini pedig külön szolgáltatásként végzi a generatív mesterségesintelligencia-feladatot.
+A Cloud Run az alkalmazást futtatja, a Gemini pedig külön szolgáltatásként végzi a generatív mesterséges intelligencia feladatot.
 
-## 8. A projekt jelenlegi állapota
-
-A prompt elkészült és el lett mentve, a Cloud Run-telepítés megtörtént, de a hitelesítéshez kötött böngészős teszt jelenleg nem sikeres.
-
-A feladat befejezéséhez még szükséges:
-- a helyi hozzáférés működésének ellenőrzése vagy a Preview korlátozásának további vizsgálata;
-- egy sikeres modellválasz dokumentálása, ha az alkalmazás elérhetővé válik;
-- a Cloud Run szolgáltatás és a hozzá kapcsolódó tárolási erőforrások ellenőrzése;
-- a már nem szükséges erőforrások törlése a gyakorlat végén.
-
-A jelenlegi dokumentáció a ténylegesen elvégzett lépéseket és az eddig tapasztalt hibákat rögzíti.
