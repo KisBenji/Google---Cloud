@@ -24,27 +24,22 @@ A promptot az Agent Studio felületén hoztam létre, a változót beállította
 <img width="694" height="716" alt="Képernyőfotó 2026-12-05 - 9 03 37" src="https://github.com/user-attachments/assets/b0c8417c-6791-4c71-aaa5-382fa067975b" />
 
 
-![A prompt és a változó beállítása](images/01-prompt.png)
-
 ## 3. Modell és telepítés
 
-**Google Cloud projekt:** `agent-studio-teszt`
-
-**Modell neve:** [IDE ÍRD BE AZ AGENT STUDIO-BAN LÁTHATÓ MODELL NEVÉT]
+**Modell neve:** Gemini 3.8 Flash
 
 **Telepítés módja:** Agent Studio → Deploy as app
 
-**Célkörnyezet:** Google Cloud Run
+<img width="583" height="457" alt="Képernyőfotó 2026-12-05 - 9 04 48" src="https://github.com/user-attachments/assets/b05021f4-893c-482e-acad-544e7904e3a4" />
+
 
 **Választott hozzáférés:** hitelesítéshez kötött hozzáférés, Google Cloud IAM / IAP beállításokkal.
 
+<img width="585" height="632" alt="Képernyőfotó 2026-12-05 - 9 08 18" src="https://github.com/user-attachments/assets/4f9cea83-e9e3-452d-8695-197132976a00" />
+
 A telepítés során létrejött a Cloud Run szolgáltatás. Az alkalmazás közvetlen böngészős megnyitásakor azonban jogosultsági hiba jelentkezett.
 
-**Képernyőkép helye:**
-
-`images/02-deployment.png`
-
-![Az Agent Studio telepítési felülete](images/02-deployment.png)
+<img width="727" height="114" alt="Képernyőfotó 2026-12-05 - 9 39 21" src="https://github.com/user-attachments/assets/4088c769-6c2a-41b6-9a76-739e5d98de07" />
 
 ## 4. A telepítés során tapasztalt hiba
 
