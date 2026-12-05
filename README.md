@@ -27,7 +27,7 @@ A Google Cloud AI-eszközeivel tehát nemcsak kész modelleket lehet használni,
 
 ## Tartalomjegyzék
 
-1. [Promptok gyakorlása Agent Studio-ban](./1-feladat/README.md)
+1. [1. Agent Studio – Promptok/README.md](<1. Agent Studio - Promtok/README.md>)
 
 ## Hasznos hivatkozások
 
