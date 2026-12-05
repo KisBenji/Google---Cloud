@@ -29,6 +29,12 @@ A Google Cloud AI-eszközeivel tehát nemcsak kész modelleket lehet használni,
 
 [1. Agent Studio - Promptok](<1. Agent Studio - Promtok/README.md>)
 
+[2. Modellek összehasonlítása Agent Studio-ban](<2. Modellek összehasonlítása Agent Studio-ban/README.md>)
+
+[3. Modellbeállítások tesztelése](<3. Modellbeállítások tesztelése/README.md>)
+
+[4. Gemini webalkalmazás telepítése Cloud Runra](<4. Gemini webalkalmazás telepítése Cloud Runra/README.md>)
+
 ## Hasznos hivatkozások
 
 - [Google Cloud hivatalos oldala](https://cloud.google.com/)
