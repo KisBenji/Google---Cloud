@@ -3,7 +3,7 @@
 <img width="800" height="600" alt="3bd4c589b91373705d3b857554b05ca1" src="https://github.com/user-attachments/assets/25660161-b4c8-4160-8d7a-683514559dd9" />
 
 
-A **Google Cloud Platform (GCP)** a Google felhőalapú szolgáltatási platformja, amely lehetővé teszi, hogy saját szerverek és komolyabb hardveres infrastruktúra kiépítése nélkül használjunk **számítási kapacitást, tárhelyet, adatbázisokat, fejlesztői eszközöket és mesterséges intelligencián alapuló szolgáltatásokat**.
+A **Google Cloud Platform (GCP)** a Google felhőalapú szolgáltatási platformja, amely lehetővé teszi, hogy saját szerverek és komolyabb hardveres infrastruktúra kiépítése nélkül használjunk **számítási feladatokat, tárhelyet, adatbázisokat, fejlesztői eszközöket és mesterséges intelligencián alapuló szolgáltatásokat**.
 
 A Google infrastruktúrája világszerte elérhető: a jelenlegi hivatalos adatok szerint **43 régióban és 130 zónában** működik, több mint **200 országot és területet** kiszolgálva.
 
