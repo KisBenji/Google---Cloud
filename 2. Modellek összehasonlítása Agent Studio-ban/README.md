@@ -212,12 +212,10 @@ A vegyületek képződéséhez a mikroorganizmusoknak aminosav-prekurzorokra van
 ## 6. Saját megfigyeléseim és gondolataim
 
 > [!NOTE]
-> Saját megfigyelésem:
 >
 > A Gemini 4 Neon válasza nagyon részletes volt, és alaposan bemutatta az egéríz kialakulásának mikrobiológiai hátterét. Hasznos, hogy megnevezte a felelős vegyületeket és a lehetséges mikroorganizmusokat, valamint kitért az aminosavak és az erjedési folyamatok szerepére is. A kivizsgálásnál konkrét laboratóriumi vizsgálatokat javasolt, ami szerintem fontos egy ilyen borászati problémánál. A kezelési lehetőségeket is részletesen ismertette, de néhány javaslatnál, például a kénezésnél és a savkorrekciónál, mindenképpen szükségesnek tartom a bor tényleges paramétereinek ismeretét. A válasz hosszú volt, de szakmai szempontból sok hasznos információt tartalmazott.
 
 > [!NOTE]
-> Saját megfigyelésem:
 >
 > A Gemini 3.8 Flash válasza szintén részletes és jól felépített volt. Tetszett, hogy könnyen követhetően mutatta be a hiba kialakulását, felismerését és kezelését. Különösen érdekesnek találtam a kézfejteszt és a több kóstoló bevonásának említését. A modell konkrétabb kezelési javaslatokat is adott, például az aktív szenes derítést, de ezeknél fontosnak tartom a próba kezelést és a szakmai ellenőrzést. A válaszban szereplő egyes konkrét adagolási és kezelési javaslatokat nem alkalmaznám automatikusan, mert azok a bor összetételétől és állapotától is függenek.
 
