@@ -2,11 +2,11 @@
 
 ## 1. Cél
 
-A feladat során három különböző prompttal teszteltem ugyanazt a Gemini-modellt a Google Cloud Platform Agent Studio környezetében
+A feladat során három különböző prompttal teszteltem ugyanazt a modellt a Google Cloud Platform Agent Studio környezetében
 
 A tesztelés alapján megfigyeltem, hogy a prompt megfogalmazása és a megadott háttérinformációk hatással vannak a válasz részletességére és formájára.
 
-A tesztelés során három különböző promptot készítettem ugyanarra a témára. Azt szeretném megvizsgálni, hogy a kérdés megfogalmazása és a hozzáadott információk hogyan befolyásolják a modell válaszát.
+Azt vizsgáltam, hogy a kérdés megfogalmazása és a hozzáadott információk hogyan befolyásolják a modell válaszát.
 
 Téma: a szőlő minősége és a bor ízét befolyásoló tényezők.
 
@@ -149,7 +149,7 @@ A bor alapvető karakterét és elsődleges ízvilágát leginkább a **szőlőf
 
 > [!NOTE]
 >### Saját értékelés
->Számomra a második prompt adta a leghasznosabb választ, mert kezdő borászként könnyen érthető magyarázatot kaptam, konkrét példákkal kiegészítve. Az első prompt válasza szakmailag a legrészletesebb volt. A harmadik prompt pedig akkor bizonyult a legjobbnak, amikor röviden, rendszerezve szerettem volna összehasonlítani a tényezőket.
+>Számomra a második prompt adta a leghasznosabb választ, mert ha kezdő borászként nézném akkor könnyen érthető magyarázatot kaptam, konkrét példákkal kiegészítve. Az első prompt válasza szakmailag a legrészletesebb volt. A harmadik prompt pedig akkor bizonyult a legjobbnak, amikor röviden, rendszerezve szerettem volna összehasonlítani a tényezőket.
 >A három teszt alapján azt tapasztaltam, hogy a prompt pontosítása jelentősen befolyásolja a válasz jellegét. Ha megadom a célközönséget és a kívánt részletességet, érthetőbb magyarázatot kapok. Ha pedig a válasz formátumát is meghatározom, a modell sokkal könnyebben használható, rendezett eredményt ad.
 
 ## 7. Költségellenőrzés
