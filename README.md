@@ -9,7 +9,7 @@ A Google infrastruktúrája világszerte elérhető: a jelenlegi hivatalos adato
 
 A Google Cloud egyik kiemelt területe napjainkban a **mesterséges intelligencia (AI) és a generatív AI**. A platformon a Google saját Gemini modelljei mellett más fejlesztők modelljei is elérhetők.
 
-## A Google Cloud mesterséges intelligenciával kapcsolatos lehetőségei 
+## A Google Cloud és a mesterséges intelligencia
 
 - **Gemini:** szövegek értelmezése, generálása, összefoglalása, kódírás és összetettebb feladatok megoldása.
 
