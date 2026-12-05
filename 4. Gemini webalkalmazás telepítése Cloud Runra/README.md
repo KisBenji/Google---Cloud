@@ -1,84 +1,127 @@
-# Borászati szaktanácsadó webalkalmazás telepítése Cloud Runra
+# Gemini webalkalmazás telepítése Cloud Runra
 
-## 1. A feladat célja
+## 1. Cél
 
-A feladat célja egy mesterséges intelligencián alapuló borászati szaktanácsadó webalkalmazás létrehozása és telepítése a Google Cloud Platform segítségével.
+A gyakorlat célja egy Gemini-modellt használó prompt elkészítése és tesztelése a Google Cloud Agent Studio felületén, majd a prompt webalkalmazásként történő telepítése Cloud Runra.
 
-Az alkalmazás célja, hogy a felhasználók borászati kérdéseket tehessenek fel, és ezekre érthető, szakmai jellegű válaszokat kapjanak.
+A feladat során egy szőlőfajtákat bemutató borászati szakértői promptot készítettem. A felhasználó egy szőlőfajta nevét adja meg, az alkalmazás pedig rövid, szakmai összefoglalót készít róla.
 
-A feladat során a Vertex AI Studio / Agent Studio segítségével elkészítettem az alkalmazást, majd a Google Cloud Run szolgáltatásra telepítettem.
+## 2. **Prompt szövege:**
 
-## 2. A prompt létrehozása
+```text
+Te egy tapasztalt borászati szakértő vagy. Elemezd a megadott szőlőfajtát: {{szolofajta}}.
 
-Első lépésként létrehoztam a borászati szaktanácsadó működését meghatározó promptot.
+Mutasd be röviden:
+1. a fajta eredetét és fő termesztési jellemzőit;
+2. a szőlő és a belőle készült bor tulajdonságait;
+3. a jellemző aroma- és ízjegyeket;
+4. a termőhelyi és éghajlati adottságokat;
+5. az ajánlott ételpárosításokat.
 
-A prompt célja, hogy az alkalmazás borászati témájú kérdésekre válaszoljon, például a szőlőtermesztéssel, borkészítéssel, borhibákkal és a borok kezelésével kapcsolatban.
+Magyarul, szakmailag pontosan, közérthetően és áttekinthetően válaszolj.
+```
 
-A válaszoknak magyar nyelven, érthetően és szakmailag megalapozottan kell megjelenniük.
+A promptot az Agent Studio felületén hoztam létre, a változót beállítottam, majd elmentettem.
 
-![A prompt létrehozása](./images/01-prompt-letrehozasa.png)
+<img width="694" height="716" alt="Képernyőfotó 2026-12-05 - 9 03 37" src="https://github.com/user-attachments/assets/b0c8417c-6791-4c71-aaa5-382fa067975b" />
 
-## 3. A webalkalmazás telepítése Cloud Runra
 
-A prompt és az alkalmazás beállítása után elindítottam a telepítést a Google Cloud Run szolgáltatásra.
+![A prompt és a változó beállítása](images/01-prompt.png)
 
-A telepítés során az alábbi beállításokat használtam:
+## 3. Modell és telepítés
 
-- **Szolgáltatás neve:** `genai-app-borszatitancsads-1-1796421432524`
-- **Régió:** `europe-west1`
-- **CPU:** 1 vCPU
-- **Memória:** 512 MiB
-- **Maximális példányszám:** 3
-- **Port:** 8080
+**Google Cloud projekt:** `agent-studio-teszt`
 
-A telepítés eredményeként létrejött a Cloud Run szolgáltatás.
+**Modell neve:** [IDE ÍRD BE AZ AGENT STUDIO-BAN LÁTHATÓ MODELL NEVÉT]
 
-![Cloud Run telepítés](./images/02-cloud-run-telepites.png)
+**Telepítés módja:** Agent Studio → Deploy as app
 
-## 4. A Cloud Run szolgáltatás ellenőrzése
+**Célkörnyezet:** Google Cloud Run
 
-A telepítés után ellenőriztem a szolgáltatás állapotát a Google Cloud Console felületén.
+**Választott hozzáférés:** hitelesítéshez kötött hozzáférés, Google Cloud IAM / IAP beállításokkal.
 
-A szolgáltatás állapota a telepítés után sikeres volt, a konfiguráció és az útvonalbeállítás is elkészült.
+A telepítés során létrejött a Cloud Run szolgáltatás. Az alkalmazás közvetlen böngészős megnyitásakor azonban jogosultsági hiba jelentkezett.
 
-A futtatókörnyezet Python és Uvicorn alapú, a szolgáltatás a 8080-as porton fogadja a kéréseket.
+**Képernyőkép helye:**
 
-![Cloud Run szolgáltatás](./images/03-cloud-run-szolgaltatas.png)
+`images/02-deployment.png`
 
-## 5. Hozzáférés és hitelesítés
+![Az Agent Studio telepítési felülete](images/02-deployment.png)
 
-A webalkalmazás hozzáférésének szabályozásához Identity-Aware Proxy (IAP) hitelesítést állítottam be.
+## 4. A telepítés során tapasztalt hiba
 
-A hozzáféréshez szükséges jogosultságokat a Google Cloud IAM rendszerében konfiguráltam. A beállítás célja, hogy az alkalmazást csak az arra jogosult felhasználók érhessék el.
+A Cloud Run szolgáltatás közvetlen megnyitásakor a következő hibaüzenet jelent meg:
 
-![IAP jogosultságok](./images/04-iap-jogosultsag.png)
+```text
+Error: Forbidden
 
-## 6. Tesztelés és eredmények
+Your client does not have permission to get URL / from this server.
+```
 
-A telepítés után megpróbáltam megnyitni a webalkalmazást, és ellenőriztem a hozzáférést.
+A Cloud Run naplójában az alábbi figyelmeztetés is megjelent:
 
-A tesztelés során a szolgáltatás elindult, azonban a webes felület elérésekor jogosultsági hiba jelentkezett.
+```text
+The request was not authenticated. Either allow unauthenticated invocations or set the proper Authorization header. The IAM principal lacks {run.routes.invoke} permission.
+```
 
-A böngészőben megjelenő hibaüzenet:
+A hiba alapján a kérés hitelesítése vagy a szolgáltatás meghívásához szükséges jogosultság nem volt megfelelő.
 
-`Forbidden: Your client does not have permission to get URL / from this server.`
+## 5. Az eddig elvégzett hibakeresés
 
-A Cloud Run naplóiban a főoldal eléréséhez kapcsolódó 403-as válaszok is megjelentek.
+A hiba elhárítására az alábbi lépéseket végeztem el:
 
-![Hozzáférési hiba](./images/05-hozzaferesi-hiba.png)
+1. Ellenőriztem, hogy a megfelelő Google Cloud projekt van-e kiválasztva.
+2. A Cloud Shellben a `gcloud config get-value project` parancs eredménye `agent-studio-teszt` lett.
+3. Ellenőriztem a Cloud Shell működését az `echo TESZT` paranccsal.
+4. A saját Google-fiókomhoz hozzáadtam a Cloud Run Invoker (`roles/run.invoker`) szerepkört a projekt IAM-beállításainál.
+5. Újra megpróbáltam megnyitni az alkalmazást az Agent Studio Manage web app felületéről.
+6. Megpróbáltam használni a **Set up local access via Cloud Shell** lehetőséget is.
 
-## 7. A tapasztalt probléma
+A helyi hozzáférés beállításakor új Cloud Shell-lap nyílt meg, de a dokumentáció szerint automatikusan átadandó parancs nem jelent meg a terminálban. A parancs kézi beillesztésével sem sikerült elindítani a hozzáférést.
 
-A telepítés technikai része sikeresen lezajlott, a Cloud Run szolgáltatás létrejött és futó állapotba került. A webalkalmazás tényleges elérése azonban a tesztelés során nem működött megfelelően.
+A jogosultság hozzáadása után a böngészős megnyitás továbbra is `Forbidden` hibát adott.
 
-A jogosultságok és az IAP-beállítások ellenőrzése ellenére a 403-as hiba továbbra is jelentkezett.
+**Képernyőképek helye:**
 
-A hiba pontos okát nem sikerült egyértelműen megállapítani, ezért nem állítható, hogy a webalkalmazás teljes funkcionalitása sikeresen tesztelve lett.
+- `images/03-cloud-run-forbidden.png`
+- `images/04-cloud-run-log.png`
+- `images/05-iam-role.png`
+- `images/06-cloud-shell.png`
 
-## 8. Összegzés – saját megfigyelések
+## 6. A hiba lehetséges oka
 
-A feladat során megismertem, hogyan lehet egy Agent Studio-ban létrehozott mesterségesintelligencia-alapú alkalmazást Google Cloud Runra telepíteni.
+A Google Agent Studio hivatalos dokumentációja alapján az Agent Studio Public Preview verziójában a webalkalmazások hozzáférés-kezelése korlátozott lehet.
 
-A gyakorlat során tapasztaltam, hogy a sikeres telepítés önmagában még nem garantálja a webalkalmazás elérhetőségét. A hozzáférési jogosultságok és a hitelesítés megfelelő beállítása szintén fontos része a folyamatnak.
+A dokumentáció szerint hitelesítéshez kötött hozzáférés esetén előfordulhat, hogy az alkalmazás közvetlen Cloud Run URL-je nem nyitható meg, és a helyi Cloud Shell-proxy használata szükséges.
 
-Bár a webalkalmazás elérése nem működött megfelelően, a telepítés és a kapcsolódó GCP-beállítások során hasznos gyakorlati tapasztalatokat szereztem.
+Ez összhangban van azzal, hogy a közvetlen URL megnyitása `Forbidden` hibát eredményezett.
+
+A helyi hozzáférés beállítására szolgáló Agent Studio-menüpont azonban nálam nem adta át automatikusan a szükséges parancsot a Cloud Shellnek. Emiatt ezt a lehetőséget még nem sikerült működés közben ellenőrizni.
+
+Ez jelenleg feltételezett magyarázat, nem bizonyított végleges ok.
+
+**Hivatalos dokumentáció:**
+
+[Deploy a prompt as a web app – Google Cloud](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/deploy-vais-prompt)
+
+## 7. A Cloud Run és a Gemini működésének magyarázata
+
+A Cloud Run nem magát a Gemini-modellt futtatja.
+
+A Cloud Run a telepített webalkalmazás kiszolgálásáért felel. Fogadja a felhasználó böngészőjéből érkező kéréseket, kezeli az alkalmazás működését, és biztosítja a webes felület elérhetőségét.
+
+A Gemini-modell hívása a Google Cloud által biztosított modellkiszolgáló infrastruktúrán történik. A webalkalmazás továbbítja a felhasználó által megadott adatot és a promptot a modell felé, majd megjeleníti a kapott választ.
+
+Tehát a Cloud Run az alkalmazást futtatja, a Gemini pedig külön szolgáltatásként végzi a generatív mesterségesintelligencia-feladatot.
+
+## 8. A projekt jelenlegi állapota
+
+A prompt elkészült és el lett mentve, a Cloud Run-telepítés megtörtént, de a hitelesítéshez kötött böngészős teszt jelenleg nem sikeres.
+
+A feladat befejezéséhez még szükséges:
+- a helyi hozzáférés működésének ellenőrzése vagy a Preview korlátozásának további vizsgálata;
+- egy sikeres modellválasz dokumentálása, ha az alkalmazás elérhetővé válik;
+- a Cloud Run szolgáltatás és a hozzá kapcsolódó tárolási erőforrások ellenőrzése;
+- a már nem szükséges erőforrások törlése a gyakorlat végén.
+
+A jelenlegi dokumentáció a ténylegesen elvégzett lépéseket és az eddig tapasztalt hibákat rögzíti.
