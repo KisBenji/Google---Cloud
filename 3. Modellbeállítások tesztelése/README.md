@@ -8,7 +8,7 @@ A teszt során ugyanazt a borászati kérdést használtam, és külön-külön 
 
 ## 2. Felhasznált modell
 
-- Modell neve: Gemini 3.5 Flash Lite
+- Modell: Gemini 3.5 Flash Lite
 
 ## 3. Használt prompt
 
