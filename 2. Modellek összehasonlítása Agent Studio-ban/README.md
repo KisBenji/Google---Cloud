@@ -4,7 +4,7 @@
 
 A feladat célja két különböző Gemini modell összehasonlítása ugyanazon borászati probléma alapján.
 
-Arra keresem a választ, hogy a modellek mennyire képesek felismerni egy borhiba lehetséges okait, megfelelő megoldást javasolni, valamint bemutatni a megelőzés lehetőségeit.
+Azt vizsgáltam, hogy a modellek mennyire képesek felismerni egy borhiba lehetséges okait, megfelelő megoldást javasolni, valamint bemutatni a megelőzés lehetőségeit.
 
 ## 2. Felhasznált modellek
 
