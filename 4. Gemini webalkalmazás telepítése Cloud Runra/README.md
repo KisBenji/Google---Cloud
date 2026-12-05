@@ -9,7 +9,7 @@ A feladat során egy szőlőfajtákat bemutató borászati szakértői promptot 
 ## 2. **Prompt szövege:**
 
 ```text
-Te egy tapasztalt borászati szakértő vagy. Elemezd a megadott szőlőfajtát: xy fajta.
+Borászati szakértő vagy. Elemezd a megadott szőlőfajtát: xy fajta.
 
 Mutasd be röviden:
 1. a fajta eredetét és fő termesztési jellemzőit;
