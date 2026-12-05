@@ -61,6 +61,8 @@ The request was not authenticated. Either allow unauthenticated invocations or s
 | Compute Engine alapértelmezett szolgáltatásfiók | Vertex AI Service Agent | `roles/aiplatform.serviceAgent` |
 | Compute Engine alapértelmezett szolgáltatásfiók | Cloud Build Service Account | `roles/cloudbuild.builds.builder` |
 
+A hozzáadások után továbbra is fennállt a hiba.
+
 **google dokumentáció:**
 
 [Deploy a prompt as a web application – Google Cloud dokumentáció](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/deploy-vais-prompt)
