@@ -9,16 +9,14 @@ A feladat során egy szőlőfajtákat bemutató borászati szakértői promptot 
 ## 2. **Prompt szövege:**
 
 ```text
-Te egy tapasztalt borászati szakértő vagy. Elemezd a megadott szőlőfajtát: {{szolofajta}}.
+Te egy tapasztalt borászati szakértő vagy. Elemezd a megadott szőlőfajtát: xy fajta.
 
 Mutasd be röviden:
 1. a fajta eredetét és fő termesztési jellemzőit;
 2. a szőlő és a belőle készült bor tulajdonságait;
 3. a jellemző aroma- és ízjegyeket;
-4. a termőhelyi és éghajlati adottságokat;
-5. az ajánlott ételpárosításokat.
 
-Magyarul, szakmailag pontosan, közérthetően és áttekinthetően válaszolj.
+A választ magyarul, szakmailag pontosan készítsd el.
 ```
 
 A promptot az Agent Studio felületén hoztam létre, a változót beállítottam, majd elmentettem.
