@@ -61,17 +61,9 @@ The request was not authenticated. Either allow unauthenticated invocations or s
 | Compute Engine alapértelmezett szolgáltatásfiók | Vertex AI Service Agent | `roles/aiplatform.serviceAgent` |
 | Compute Engine alapértelmezett szolgáltatásfiók | Cloud Build Service Account | `roles/cloudbuild.builds.builder` |
 
-### A hibakeresés során külön hozzáadott jogosultság
-
-| Hozzárendelés | Szerepkör neve | Szerepkör azonosítója | Eredmény |
-|---|---|---|---|
-| Saját felhasználói fiók | Cloud Run Invoker | `roles/run.invoker` | A hozzáadás után is Forbidden hiba jelentkezett. |
-
-**Hivatalos Google-dokumentáció:**
+**google dokumentáció:**
 
 [Deploy a prompt as a web application – Google Cloud dokumentáció](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/deploy-vais-prompt)
-
-*Megjegyzés: Csak azokat a szerepköröket jelölöm ténylegesen ellenőrzöttnek vagy hozzáadottnak, amelyeket a Google Cloud IAM felületén valóban ellenőriztem. A szolgáltatásfiókhoz tartozó jogosultságokat nem a saját felhasználói fiókhoz kell rendelni.*
 
 A Google dokumentációja alapján ezután megpróbáltam a Set up local access via Cloud Shell lehetőséget használni. A leírás szerint ennek a funkciónak automatikusan létre kell hoznia és át kell adnia a szükséges parancsot a Cloud Shell terminálnak.
 
