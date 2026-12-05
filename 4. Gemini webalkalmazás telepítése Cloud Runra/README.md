@@ -2,9 +2,9 @@
 
 ## 1. Cél
 
-A gyakorlat célja egy Gemini-modellt használó prompt elkészítése és tesztelése a Google Cloud Agent Studio felületén, majd a prompt webalkalmazásként történő telepítése Cloud Runra.
+Egy Gemini modellt használó prompt elkészítése és tesztelése volt a cél a Google Cloud Agent Studio felületén, majd a prompt webalkalmazásként történő telepítése Cloud Runra.
 
-A feladat során egy szőlőfajtákat bemutató borászati szakértői promptot készítettem. A felhasználó egy szőlőfajta nevét adja meg, az alkalmazás pedig rövid, szakmai összefoglalót készít róla.
+Egy szőlőfajtákat bemutató borászati szakértői promptot készítettem. A felhasználó egy szőlőfajta nevét adja meg, az alkalmazás pedig rövid, szakmai összefoglalót készít róla.
 
 ## 2. **Prompt szövege:**
 
