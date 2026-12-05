@@ -1,4 +1,4 @@
-# 2. Modellek összehasonlítása Agent Studio-ban
+# 2. Modellek összehasonlítása Agent Studioban
 
 ## 1. Cél
 
