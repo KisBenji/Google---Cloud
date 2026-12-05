@@ -13,17 +13,17 @@ A Google Cloud egyik kiemelt területe napjainkban a **mesterséges intelligenci
 
 - **Gemini:** szövegek értelmezése, generálása, összefoglalása, kódírás és összetettebb feladatok megoldása.
 
-- **Agent Studio:** AI-modellek és promptok kipróbálása, tesztelése és optimalizálása. Saját utasításokat adhatunk a modelleknek, majd összehasonlíthatjuk az eredményeket.
+- **Agent Studio:** AI modellek és promptok kipróbálása, tesztelése és optimalizálása. Saját utasításokat adhatunk a modelleknek, majd összehasonlíthatjuk az eredményeket.
 
 - **Model Garden:** különböző Google- és külső fejlesztésű modellek felfedezése és kipróbálása.
 
-- **AI-agentek:** olyan intelligens rendszerek létrehozása, amelyek képesek több lépésből álló feladatokat végrehajtani és különböző eszközöket használni.
+- **AI agentek:** olyan intelligens rendszerek létrehozása, amelyek képesek több lépésből álló feladatokat végrehajtani és különböző eszközöket használni.
 
 - **BigQuery AI:** mesterséges intelligencia alkalmazása adatelemzésre, szövegfeldolgozásra és adatvezérelt feladatokra.
 
 - **Vision AI és Speech AI:** képek, videók és beszéd feldolgozása, felismerése.
 
-A Google Cloud AI-eszközeivel tehát nemcsak kész modelleket lehet használni, hanem **saját AI-alapú alkalmazásokat és automatizált folyamatokat is lehet építeni**.
+A Google Cloud AI eszközeivel tehát nemcsak kész modelleket lehet használni, hanem **saját AI alapú alkalmazásokat és automatizált folyamatokat is lehet építeni**.
 
 ## Tartalomjegyzék
 
