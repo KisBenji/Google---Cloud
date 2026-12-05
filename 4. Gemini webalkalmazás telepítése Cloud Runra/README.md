@@ -77,7 +77,7 @@ A hozzáférés megoldásához felmerült a nyilvános elérés engedélyezése 
 
 ## Hivatalos dokumentáció
 
-A Google Agent Studio hivatalos dokumentációja alapján az Agent Studio Public Preview verziójában a webalkalmazások hozzáférés-kezelése korlátozott lehet.
+A Google Agent Studio hivatalos dokumentációja alapján az Agent Studio Public Preview verziójában a webalkalmazások hozzáférés kezelése korlátozott lehet.
 
 A dokumentáció szerint hitelesítéshez kötött hozzáférés esetén előfordulhat, hogy az alkalmazás közvetlen Cloud Run URL-je nem nyitható meg, és a helyi Cloud Shell proxy használata szükséges.
 
@@ -87,9 +87,7 @@ Ez összhangban van azzal, hogy a közvetlen URL megnyitása `Forbidden` hibát 
 
 ## A Cloud Run és a Gemini működése
 
-A Cloud Run nem magát a modellt futtatja.
-
-A Cloud Run a telepített webalkalmazás kiszolgálásáért felel. Fogadja a felhasználó böngészőjéből érkező kéréseket, kezeli az alkalmazás működését, és biztosítja a webes felület elérhetőségét.
+A Cloud Run nem magát a modellt futtatja, a telepített webalkalmazás kiszolgálásáért felel. Fogadja a felhasználó böngészőjéből érkező kéréseket, kezeli az alkalmazás működését, és biztosítja a webes felület elérhetőségét.
 
 A modell hívása a Google Cloud által biztosított modellkiszolgáló infrastruktúrán történik. A webalkalmazás továbbítja a felhasználó által megadott adatot és a promptot a modell felé, majd megjeleníti a választ.
 
