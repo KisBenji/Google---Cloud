@@ -57,14 +57,11 @@ A jogosultságok beállítása után ismét megpróbáltam megnyitni az alkalmaz
 
 A Google dokumentációja alapján ezután megpróbáltam a Set up local access via Cloud Shell lehetőséget használni. A leírás szerint ennek a funkciónak automatikusan létre kell hoznia és át kell adnia a szükséges parancsot a Cloud Shell terminálnak.
 
-Nálam azonban a Cloud Shell megnyitása után a dokumentáció szerinti parancs nem jelent meg. Többször újra megpróbáltam a helyi hozzáférés beállítását, ellenőriztem a megfelelő Google-fiókot és a projektazonosítót, valamint a Cloud Shell működését is. A terminál önálló parancsok futtatására működött, de az Agent Studio által generált parancs automatikus átadása nem sikerült.
+Azonban nálam nem adta át automatikusan a szükséges parancsot a Cloud Shellnek.
 
 <img width="628" height="90" alt="Képernyőfotó 2026-12-05 - 10 01 11" src="https://github.com/user-attachments/assets/a9d2aee9-2e5e-433d-8561-b98bc372d94f" />
 
-
 A hozzáférés megoldásához felmerült a nyilvános elérés engedélyezése is, de ezt nem választottam, mert a feladat célja a hitelesítéshez kötött hozzáférés kipróbálása, és nem szerettem volna az alkalmazást bárki számára elérhetővé tenni.
-
-A próbálkozások után az alkalmazás továbbra sem volt megnyitható.
 
 ## Hivatalos dokumentáció
 
@@ -73,10 +70,6 @@ A Google Agent Studio hivatalos dokumentációja alapján az Agent Studio Public
 A dokumentáció szerint hitelesítéshez kötött hozzáférés esetén előfordulhat, hogy az alkalmazás közvetlen Cloud Run URL-je nem nyitható meg, és a helyi Cloud Shell proxy használata szükséges.
 
 Ez összhangban van azzal, hogy a közvetlen URL megnyitása `Forbidden` hibát eredményezett.
-
-A helyi hozzáférés beállítására szolgáló Agent Studio-menüpont azonban nálam nem adta át automatikusan a szükséges parancsot a Cloud Shellnek. Emiatt ezt a lehetőséget még nem sikerült működés közben ellenőrizni.
-
-Ez jelenleg feltételezett magyarázat, nem bizonyított végleges ok.
 
 [Deploy a prompt as a web app – Google Cloud](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/deploy-vais-prompt)
 
