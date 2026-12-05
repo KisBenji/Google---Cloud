@@ -8,7 +8,7 @@ Egy szőlőfajtákat bemutató borászati szakértői promptot készítettem. A 
 
 ## 2. **Prompt szövege:**
 
-```text
+```text 
 Borászati szakértő vagy. Elemezd a megadott szőlőfajtát: xy fajta.
 
 Mutasd be röviden:
