@@ -49,7 +49,7 @@ The request was not authenticated. Either allow unauthenticated invocations or s
 
 ## Jogosultságok ellenőrzése és hibakeresés
 
-### A Google hivatalos dokumentációjában felsorolt IAM-szerepkörök
+A Google hivatalos dokumentációjában felsorolt IAM szerepkörök hozzáadása:
 
 | Hozzárendelés | Szerepkör neve | Szerepkör azonosítója |
 |---|---|---|
