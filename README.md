@@ -23,7 +23,7 @@ A Google Cloud egyik kiemelt területe napjainkban a **mesterséges intelligenci
 
 - **Vision AI és Speech AI:** képek, videók és beszéd feldolgozása, felismerése.
 
-A Google Cloud AI eszközeivel tehát nemcsak kész modelleket lehet használni, hanem **saját AI alapú alkalmazásokat és automatizált folyamatokat is lehet építeni**.
+A Google Cloud AI eszközeivel nem csak kész modelleket lehet használni, hanem **saját AI alapú alkalmazásokat és automatizált folyamatokat is lehet építeni**.
 
 ## Tartalomjegyzék
 
